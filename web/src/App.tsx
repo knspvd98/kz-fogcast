@@ -9,10 +9,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { currentView, loadBacktest, loadScorecard, loadSnapshot } from "./api";
+import { currentView, loadArchiveDuel, loadBacktest, loadScorecard, loadSnapshot } from "./api";
 import { ForecastChart } from "./components/ForecastChart";
 import { KzMap } from "./components/KzMap";
-import type { AirportData, BacktestReport, Scorecard, Snapshot } from "./types";
+import type { AirportData, ArchiveDuelReport, BacktestReport, Scorecard, Snapshot } from "./types";
 
 type Tab = "map" | "airport" | "duel" | "accuracy";
 
@@ -42,6 +42,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("map");
   const [source, setSnapshot] = useState<Snapshot | null>(null);
   const [score, setScorecard] = useState<Scorecard | null>(null);
+  const [archiveDuel, setArchiveDuel] = useState<ArchiveDuelReport | null>(null);
   const [report, setBacktest] = useState<BacktestReport | null>(null);
   const [selectedIcao, setSelectedIcao] = useState<string>("UAAA");
   const [query, setQuery] = useState<string>("");
@@ -72,6 +73,9 @@ export function App() {
         });
       loadScorecard().then((data) => {
         if (active) setScorecard(data);
+      });
+      loadArchiveDuel().then((data) => {
+        if (active) setArchiveDuel(data);
       });
       loadBacktest().then((data) => {
         if (active) setBacktest(data);
@@ -367,49 +371,92 @@ export function App() {
         )}
 
         {tab === "duel" && (
-          <section className="rounded-xl border border-black/8 bg-white p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-sm font-medium text-[#141415]">
-                Prospective comparison vs official TAF
-              </h2>
-              <span className="font-mono text-xs text-[#737373] tabular-nums">
-                {scorecard?.n_paired_hours ?? 0} h · {scorecard?.sample_days ?? 0} days
-              </span>
-            </div>
-            {scorecard?.status === "active" && scorecard.overall ? (
-              <div className="mt-5 grid gap-6 sm:grid-cols-4">
-                <div>
-                  <div className="text-xs text-[#737373]">Paired hours</div>
-                  <div className="mt-1 font-mono text-2xl font-medium tabular-nums">
-                    {scorecard.n_paired_hours}
-                  </div>
+          <div className="space-y-4">
+            {archiveDuel && (
+              <section className="rounded-xl border border-black/8 bg-white p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="text-sm font-medium text-[#141415]">
+                    Reproducible archive comparison vs official TAF
+                  </h2>
+                  <span className="font-mono text-xs text-[#737373] tabular-nums">
+                    {archiveDuel.period_start.slice(0, 10)} – {archiveDuel.period_end.slice(0, 10)}
+                    {" · "}
+                    {archiveDuel.n_forecast_hour_rows.toLocaleString()} forecast-hour rows (
+                    {archiveDuel.n_unique_station_hours.toLocaleString()} unique hours)
+                  </span>
                 </div>
-                <div>
-                  <div className="text-xs text-[#737373]">Model Brier ↓</div>
-                  <div className="mt-1 font-mono text-2xl font-medium text-[#141415] tabular-nums">
-                    {scorecard.overall.model_brier.toFixed(4)}
-                  </div>
+                <p className="mt-2 text-[13px] text-[#525252] tabular-nums">
+                  Frozen model vs official KZ TAF with strict dbPopTime causality and conservative
+                  BECMG. Day-blocked bootstrap ({archiveDuel.bootstrap_day_blocked.n_boot.toLocaleString()}{" "}
+                  resamples): ΔBrier = +{archiveDuel.bootstrap_day_blocked.delta_brier_taf_minus_model.toFixed(5)}{" "}
+                  (95% CI [{archiveDuel.bootstrap_day_blocked.ci_95_low.toFixed(5)},{" "}
+                  {archiveDuel.bootstrap_day_blocked.ci_95_high.toFixed(5)}], p ={" "}
+                  {archiveDuel.bootstrap_day_blocked.p_value_model_better.toFixed(4)}).
+                </p>
+
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs tabular-nums">
+                    <thead className="border-b border-black/8 text-[#737373]">
+                      <tr>
+                        <th className="py-2 pr-4 font-normal">Source</th>
+                        <th className="py-2 px-3 text-right font-normal">Brier ↓</th>
+                        <th className="py-2 px-3 text-right font-normal">LogLoss ↓</th>
+                        <th className="py-2 px-3 text-right font-normal">PR-AUC ↑</th>
+                        <th className="py-2 pl-3 text-right font-normal">ROC-AUC ↑</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/6">
+                      {(
+                        [
+                          ["v2_routed", "Model (v2_routed)", "Frozen on 2025-04-30", true],
+                          [
+                            "taf_oracle_3state",
+                            "TAF optimal (3-state oracle)",
+                            `Fit in-sample: CLEAR ${(archiveDuel.oracle_state_rates.clear * 100).toFixed(1)}% / TEMPO ${(archiveDuel.oracle_state_rates.tempo_only * 100).toFixed(1)}% / BASE ${(archiveDuel.oracle_state_rates.base * 100).toFixed(1)}%`,
+                            false,
+                          ],
+                          ["taf_base", "TAF base", "Base forecast only (0.05 / 0.95)", false],
+                        ] as const
+                      ).map(([key, label, note, hl]) => {
+                        const m = archiveDuel.models[key];
+                        return (
+                          <tr
+                            key={key}
+                            className={hl ? "font-medium text-[#141415]" : "text-[#525252]"}
+                          >
+                            <td className="py-3 pr-4">
+                              <div>{label}</div>
+                              <div className="mt-0.5 text-[11px] font-normal text-[#737373]">
+                                {note}
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 text-right font-mono">{m.brier.toFixed(5)}</td>
+                            <td className="py-3 px-3 text-right font-mono">{m.log_loss.toFixed(5)}</td>
+                            <td className="py-3 px-3 text-right font-mono">{m.pr_auc.toFixed(4)}</td>
+                            <td className="py-3 pl-3 text-right font-mono">{m.roc_auc.toFixed(4)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
-                <div>
-                  <div className="text-xs text-[#737373]">TAF base Brier ↓</div>
-                  <div className="mt-1 font-mono text-2xl font-medium text-[#525252] tabular-nums">
-                    {scorecard.overall.taf_base_brier.toFixed(4)}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[#737373]">TAF any Brier ↓</div>
-                  <div className="mt-1 font-mono text-2xl font-medium text-[#525252] tabular-nums">
-                    {scorecard.overall.taf_any_brier.toFixed(4)}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <p className="mt-3 text-[13px] text-[#525252]">
-                Collecting strictly prospective pairs issued before valid time. Scorecard activates
-                after at least 24 paired airport-hours across 7 days and 10 observed LIFR events.
-              </p>
+                <p className="mt-3 font-mono text-[11px] text-[#737373]">
+                  Source: scripts/eval_taf_dec2026.py · {archiveDuel.taf_archive_file}
+                </p>
+              </section>
             )}
-          </section>
+
+            <section className="rounded-xl border border-black/8 bg-white px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#525252]">Live prospective tracker</span>
+                <span className="font-mono text-[#737373] tabular-nums">
+                  {scorecard?.status === "active" && scorecard.overall
+                    ? `${scorecard.n_paired_hours} h · Brier ${scorecard.overall.model_brier.toFixed(4)}`
+                    : `${scorecard?.n_paired_hours ?? 0} h · ${scorecard?.sample_days ?? 0} days (needs 24h / 7d / 10 LIFR)`}
+                </span>
+              </div>
+            </section>
+          </div>
         )}
 
         {tab === "accuracy" && (

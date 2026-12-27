@@ -103,6 +103,41 @@ export interface EvalMetric {
   }>;
 }
 
+export interface ArchiveDuelReport {
+  period_start: string;
+  period_end: string;
+  model_sha256: string;
+  dataset_sha256: string;
+  taf_archive_file: string;
+  n_forecast_hour_rows: number;
+  n_unique_station_hours: number;
+  n_lifr_rows: number;
+  lifr_base_rate: number;
+  n_days: number;
+  oracle_state_rates: {
+    clear: number;
+    tempo_only: number;
+    base: number;
+  };
+  models: Record<
+    string,
+    {
+      brier: number;
+      log_loss: number;
+      pr_auc: number;
+      roc_auc: number;
+    }
+  >;
+  bootstrap_day_blocked: {
+    n_boot: number;
+    seed: number;
+    delta_brier_taf_minus_model: number;
+    ci_95_low: number;
+    ci_95_high: number;
+    p_value_model_better: number;
+  };
+}
+
 export interface BacktestReport {
   model_sha256: string;
   holdout_start?: string;

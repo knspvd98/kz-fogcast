@@ -1,0 +1,45 @@
+{
+  "period_start": "2026-11-27T06:00:00+00:00",
+  "period_end": "2026-12-27T06:00:00+00:00",
+  "model_sha256": "abf52ff75b2b37b69e93572db4167fe6f79be2b848df9def9529be7c716095fe",
+  "dataset_sha256": "dd0fc9802c4aa4525adc0dbb6c40dfef46bf009419041834d4373bde5b588e7a",
+  "taf_archive_file": "data/eval/awc_taf_dec2026.jsonl",
+  "n_forecast_hour_rows": 9397,
+  "n_unique_station_hours": 5235,
+  "n_lifr_rows": 660,
+  "lifr_base_rate": 0.0702,
+  "n_days": 31,
+  "oracle_state_rates": {
+    "clear": 0.0206,
+    "tempo_only": 0.147,
+    "base": 0.6013
+  },
+  "models": {
+    "v2_routed": {
+      "brier": 0.04336,
+      "log_loss": 0.15801,
+      "pr_auc": 0.5478,
+      "roc_auc": 0.9009
+    },
+    "taf_oracle_3state": {
+      "brier": 0.05304,
+      "log_loss": 0.19656,
+      "pr_auc": 0.2823,
+      "roc_auc": 0.8018
+    },
+    "taf_base": {
+      "brier": 0.05987,
+      "log_loss": 0.23898,
+      "pr_auc": 0.2159,
+      "roc_auc": 0.6303
+    }
+  },
+  "bootstrap_day_blocked": {
+    "n_boot": 10000,
+    "seed": 42,
+    "delta_brier_taf_minus_model": 0.00968,
+    "ci_95_low": 0.00334,
+    "ci_95_high": 0.01458,
+    "p_value_model_better": 0.0009
+  }
+}

@@ -11,7 +11,7 @@ export default defineConfig(({ command }) => ({
     {
       name: "current-snapshots",
       generateBundle() {
-        for (const name of ["latest", "holdout_metrics", "scorecard"]) {
+        for (const name of ["latest", "holdout_metrics", "scorecard", "dec2026_taf_duel"]) {
           const fileName = `snapshots/${name}.json`;
           this.emitFile({ type: "asset", fileName, source: readFileSync(`../public/${fileName}`) });
         }

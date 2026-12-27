@@ -1,4 +1,4 @@
-import type { BacktestReport, Scorecard, Snapshot } from "./types";
+import type { ArchiveDuelReport, BacktestReport, Scorecard, Snapshot } from "./types";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 export const HOUR = 3600000;
@@ -67,6 +67,14 @@ export function loadScorecard() {
     Number.isInteger(s.n_paired_hours) && Number.isInteger(s.sample_days)
     && (s.status === "accumulating" || (s.status === "active" && !!s.overall
       && [s.overall.model_brier, s.overall.taf_base_brier, s.overall.taf_any_brier, s.overall.bss_vs_taf_any].every(Number.isFinite)))
+  ).catch(() => null);
+}
+
+export function loadArchiveDuel() {
+  return load<ArchiveDuelReport>("duel/dec2026", "dec2026_taf_duel.json", r =>
+    timestamp(r.period_start) && timestamp(r.period_end)
+    && Number.isInteger(r.n_forecast_hour_rows) && Number.isInteger(r.n_unique_station_hours)
+    && !!r.models?.v2_routed && !!r.models?.taf_oracle_3state && !!r.models?.taf_base
   ).catch(() => null);
 }
 
