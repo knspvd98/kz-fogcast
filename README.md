@@ -1,159 +1,147 @@
 # kz-fogcast
 
+Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, `LIFR`, `IFR`) across 19 Kazakhstan airports. Combines operational `NOAA GFS 0.25°`, `ECMWF IFS ENS 0.25°` (51 ensemble members), and live `METAR/SPECI` reports.
+
+- **Live dashboard:** https://knspvd98.github.io/kz-fogcast/
+- **Observation logger:** https://github.com/knspvd98/kz-taf-logger
+
 [![CI](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml)
 [![Live Inference](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![MIT](https://img.shields.io/badge/license-MIT-grey.svg)](LICENSE)
 
-Calibrated hourly probabilities of fog, low visibility, and low cloud ceiling (`CAT-LOW`, `LIFR`, `IFR`) across **19 Kazakhstan airports**, fusing operational `NOAA GFS 0.25°`, `ECMWF IFS ENS 0.25°` (51 members), and causal `METAR/SPECI` observations.
-
-**Live dashboard:** https://knspvd98.github.io/kz-fogcast/  
-**Prospective logger:** https://github.com/knspvd98/kz-taf-logger
-
-> Research prototype. Not certified for operational flight dispatch.
+*Research prototype. Not for operational flight dispatch.*
 
 ---
 
-## Key Results at a Glance
+## Summary
 
-All numbers below are generated verbatim from reproducible scripts and committed artifacts in [`data/eval/`](data/eval/).
+We trained calibrated LightGBM classifiers on 2021–2025 operational forecast archives and evaluated them across four setups:
 
-| Evaluation | Period & Sample | Model | Key Metrics (LIFR: VIS <1600 m or ceiling <500 ft) |
-| :--- | :--- | :--- | :--- |
-| **Kazakhstan 19-airport holdout** *(retrospective, inspected during dev)* | `2025-05` – `2026-12`<br>`1,661,855` rows | `v2_routed` (`GFS + IFS + METAR`) | **Brier `0.02912`** · BSS vs clim **`+20.9%`** · BSS vs persist **`+43.4%`** · **PR-AUC `0.4570`** · **ROC-AUC `0.9425`** · **ECE `0.0018`** |
-| **Kazakhstan vs official TAFs** *(strict `dbPopTime <= issue_time`)* | `2026-11-27` – `2026-12-27`<br>`25,563` rows / `10,596` unique h | `v2_routed` *(frozen `2025-04-30`)*<br>vs 3-state oracle TAF | All rows: **Brier `0.07082`** vs `0.08158` (**`Δ = +0.01076`**, day-blocked `p = 0.0034` two-sided)<br>Unique h: **`0.05918`** vs `0.07194` (**`p < 0.0001`**) · **PR-AUC `0.5198`** vs `0.2569` |
-| **8 unseen foreign airports** *(4 regions, zero retraining, `LOSO OOS`)* | `2025-12` – `2026-11` (exact 12m)<br>`490,376` rows / `68,570` unique h | Frozen `nowcast` *(marginalized over 19 KZ stations)* | All rows: **ROC-AUC `0.9093`** · zero-shot BSS **`+20.4%`** · OOS prior-shift BSS **`+29.9%`**<br>Unique h: **ROC-AUC `0.9361`** · **PR-AUC `0.5333`** · OOS prior-shift BSS **`+39.7%`** |
-| **365-day `KJFK` vs US NWS TAFs** *(zero US training data, `LOSO OOS`)* | `2025-12` – `2026-11` (exact 12m)<br>`34,926` rows / `8,733` unique h | Frozen `nowcast` vs `nws_taf_loso_3state` | **Brier parity**: `0.02068` vs `0.01977` (`p = 0.56`, no sig. difference)<br>**Wins**: **LogLoss `0.07783`** vs `0.09344` (`−16.7%`) · **PR-AUC `0.4495`** (ZS) vs `0.3153` · **ROC-AUC `0.9430`** vs `0.6588` |
+1. **Kazakhstan holdout** (`2025-05` – `2026-12`, 19 airports, 1.66M rows) — beats climatology, persistence, and raw GFS rules across all three visibility categories.
+2. **Kazakhstan vs official TAFs** (December 2026, 19 airports, 31 days) — lower Brier score than a calibrated 3-state TAF oracle (`p = 0.0034`).
+3. **Out-of-sample foreign transfer** (`2025-12` – `2026-11`, 8 unseen airports across 4 regions) — strong ranking without retraining (`ROC-AUC 0.909`, `OOS BSS +29.9%`); struggles only on ultra-rare marine and desert regimes (`KSFO`, `OMDB`).
+4. **Full year at `KJFK` vs US NWS TAFs** (`2025-12` – `2026-11`, 365 days) — zero US training data; ties LOSO-calibrated NWS TAFs on Brier (`p = 0.56`) while scoring better on LogLoss, PR-AUC, and ROC-AUC.
 
 ---
 
-## Detailed Scientific Evidence
+## Benchmarks
 
-### 1. Kazakhstan 19-Airport Holdout (`data/eval/holdout_metrics.json`)
+### Kazakhstan holdout (LIFR)
 
-| Model | Brier ↓ | BSS vs Clim ↑ | BSS vs Persist ↑ | PR-AUC ↑ | ROC-AUC ↑ | ECE ↓ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `climatology` | 0.03682 | 0.0% | +28.4% | 0.1962 | 0.8489 | 0.0037 |
-| `persistence` | 0.05140 | −39.6% | 0.0% | 0.1180 | 0.6238 | 0.0306 |
-| `raw_gfs_heuristic` | 0.06683 | −81.5% | −30.0% | 0.1051 | 0.6517 | 0.0641 |
-| `pure_nwp_ml` (`GFS` only) | 0.03163 | +14.1% | +38.5% | 0.3706 | 0.9276 | 0.0037 |
-| `nowcast_ml` (`GFS + METAR`) | 0.03031 | +17.7% | +41.0% | 0.4202 | 0.9357 | 0.0033 |
-| **`v2_routed` (`GFS + IFS + METAR`)** | **0.02912** | **+20.9%** | **+43.4%** | **0.4570** | **0.9425** | **0.0018** |
+Visibility `<1600 m` or ceiling `<500 ft`. Inspected during development; live forward verification runs through `kz-taf-logger`.
 
-Per-category `v2_routed` performance:
-- **`CAT-LOW`** (`<800 m` / `<200 ft`, base rate `1.64%`): Brier `0.01341`, BSS `+13.8%`, PR-AUC `0.2847`, ROC-AUC `0.9498`, ECE `0.0019`
-- **`LIFR`** (`<1600 m` / `<500 ft`, base rate `4.22%`): Brier `0.02912`, BSS `+20.9%`, PR-AUC `0.4570`, ROC-AUC `0.9425`, ECE `0.0018`
-- **`IFR or worse`** (`<5000 m` / `<1000 ft`, base rate `10.07%`): Brier `0.05277`, BSS `+27.9%`, PR-AUC `0.6599`, ROC-AUC `0.9376`, ECE `0.0012`
+| Model | Brier ↓ | BSS vs clim ↑ | PR-AUC ↑ | ROC-AUC ↑ | ECE ↓ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Climatology | 0.03682 | 0.0% | 0.1962 | 0.8489 | 0.0037 |
+| Persistence | 0.05140 | −39.6% | 0.1180 | 0.6238 | 0.0306 |
+| Raw GFS rule | 0.06683 | −81.5% | 0.1051 | 0.6517 | 0.0641 |
+| LightGBM (`GFS` only) | 0.03163 | +14.1% | 0.3706 | 0.9276 | 0.0037 |
+| LightGBM (`GFS + METAR`) | 0.03031 | +17.7% | 0.4202 | 0.9357 | 0.0033 |
+| **Routed `v2` (`GFS + IFS + METAR`)** | **0.02912** | **+20.9%** | **0.4570** | **0.9425** | **0.0018** |
 
-### 2. Kazakhstan December 2026 Duel vs Official TAFs (`data/eval/dec2026_taf_duel.json`)
+Across categories for `v2_routed`: `CAT-LOW` (`PR-AUC 0.2847`, `ECE 0.0019`), `LIFR` (`0.4570`, `0.0018`), `IFR or worse` (`0.6599`, `0.0012`). Source: [`holdout_metrics.json`](data/eval/holdout_metrics.json).
 
-Evaluated across **all 19 airports** (`31` days, `1,989` unique AWC bulletins committed at [`data/eval/awc_taf_dec2026.jsonl`](data/eval/awc_taf_dec2026.jsonl)). Pairing strictly enforces `dbPopTime <= model_issue_time`, prior-TAF causal fallback, conservative `BECMG` worsening from interval start, and `CNL` cancellation order.
+### Kazakhstan vs official TAFs (December 2026)
 
-- **All forecast-hour rows (`n = 25,563`, LIFR `10.45%`)**:
-  - `v2_routed`: Brier **`0.07082`**, LogLoss **`0.24066`**, PR-AUC **`0.4695`**, ROC-AUC **`0.8678`**
-  - `TAF 3-state oracle` *(fit in-sample)*: Brier `0.08158`, LogLoss `0.28275`, PR-AUC `0.2540`, ROC-AUC `0.7559`
-  - `TAF base (0.05 / 0.95)`: Brier `0.09474`, LogLoss `0.35307`, PR-AUC `0.1869`, ROC-AUC `0.5876`
-  - Day-blocked bootstrap (`B = 10,000`): `ΔBrier = +0.01076` (95% CI `[+0.00362, +0.01877]`, **two-sided `p = 0.0034`**)
-- **Per-horizon breakdown** ([`data/eval/dec2026_taf_breakdown.json`](data/eval/dec2026_taf_breakdown.json), half-open bins, zero dropped rows):
-  - `(0, 6h]` (`10,469` rows): `0.05875` vs `0.07096` (`Δ = +0.01221`, PR-AUC `0.5143` vs `0.2530`)
-  - `(6, 12h]` (`7,929` rows): `0.07494` vs `0.08315` (`Δ = +0.00822`, PR-AUC `0.4188` vs `0.2501`)
-  - `(12, 24h]` (`7,165` rows): `0.08390` vs `0.09462` (`Δ = +0.01072`, PR-AUC `0.4408` vs `0.2650`)
-- Wins **`17 / 19`** airports vs the global 3-state TAF oracle (`10 / 19` vs a harsh 57-parameter per-airport in-sample oracle).
+19 airports, 31 days (`2026-11-27` – `2026-12-27`), 1,989 unique AWC bulletins stored in [`awc_taf_dec2026.jsonl`](data/eval/awc_taf_dec2026.jsonl). Pairing requires `dbPopTime <= model_issue_time` with prior-TAF fallback and conservative `BECMG` worsening.
 
-### 3. 12-Month Out-of-Sample Foreign Transfer (`data/eval/foreign_1y_validation.json`)
+| Forecast | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
+| :--- | ---: | ---: | ---: | ---: |
+| **`v2_routed` (frozen `2025-04-30`)** | **0.07082** | **0.24066** | **0.4695** | **0.8678** |
+| TAF 3-state oracle (in-sample) | 0.08158 | 0.28275 | 0.2540 | 0.7559 |
+| TAF base (`0.05 / 0.95`) | 0.09474 | 0.35307 | 0.1869 | 0.5876 |
 
-Exact 12-month window (`2025-12-01` – `2026-11-30`), zero retraining, marginalized over all 19 KZ `station_idx` values (so unseen airports do not impersonate Almaty `UAAA`). Both climatology and 1-parameter prior-shift recalibration are strictly **out-of-sample** (`LOSO` and chronological `H1 → H2`).
+Day-blocked bootstrap (10,000 resamples, 25,563 forecast-hour rows): `ΔBrier = +0.01076`, 95% CI `[+0.00362, +0.01877]`, two-sided `p = 0.0034`. On unique valid hours (`10,596` h): `0.05918` vs `0.07194` (`p < 0.0001`). Source: [`dec2026_taf_duel.json`](data/eval/dec2026_taf_duel.json), [`dec2026_taf_breakdown.json`](data/eval/dec2026_taf_breakdown.json).
+
+### One year at `KJFK` vs US NWS TAFs
+
+Full 12 months (`2025-12` – `2026-11`, 365 days, 34,926 forecast-hour rows). The model was trained only on Kazakhstan airports, marginalized over all 19 KZ `station_idx` values, and calibrated out-of-sample with leave-one-season-out (LOSO) prior-shift. NWS TAFs are parsed with `PROB30` separated from prevailing `BASE` and exact 30h synoptic expiration.
+
+| Forecast | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
+| :--- | ---: | ---: | ---: | ---: |
+| KZ model (zero-shot) | 0.02160 | 0.08138 | **0.4495** | **0.9430** |
+| KZ model (LOSO prior-shift) | 0.02068 | **0.07783** | 0.4197 | 0.9366 |
+| US NWS TAF (LOSO 3-state) | **0.01977** | 0.09344 | 0.3153 | 0.6588 |
+| US NWS TAF (`0.05 / 0.95`) | 0.02190 | 0.11478 | 0.3167 | 0.7180 |
+
+Brier difference vs LOSO-calibrated NWS TAF is not statistically significant (`Δ = −0.00091`, 95% CI `[−0.00411, +0.00231]`, `p = 0.5588`). On unique nowcast hours (`8,733` h, `0.75–5.75h`): Brier `0.01772` vs `0.01677` (`p = 0.5242`), LogLoss `0.06622` vs `0.07875`, PR-AUC `0.5499` vs `0.4312`. Source: [`kjfk_1y_vs_taf.json`](data/eval/kjfk_1y_vs_taf.json).
+
+### Foreign transfer (8 unseen airports, 12 months)
+
+Exact 12-month window (`2025-12` – `2026-11`, 490,376 rows), zero retraining, strict LOSO out-of-sample prior-shift and climatology. Overall: `ROC-AUC 0.9093`, zero-shot BSS `+20.4%`, LOSO prior-shift BSS `+29.9%` (`+39.7%` on unique hours).
 
 <details>
-<summary>Per-airport breakdown across all 8 unseen airports (click to expand)</summary>
+<summary>Per-airport results</summary>
 
-| Airport | Region | Rows | LIFR Rate | ROC-AUC | PR-AUC | Zero-Shot BSS | OOS `LOSO` PS BSS |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `UCFO` Osh | Central Asia | 62,533 | 10.9% | 0.9180 | 0.5763 | +38.4% | **+40.4%** |
-| `UCFM` Bishkek | Central Asia | 62,546 | 7.5% | 0.9343 | 0.5418 | +38.2% | **+37.3%** |
-| `KJFK` New York | North America | 62,455 | 2.8% | 0.9357 | 0.4143 | +18.9% | **+22.8%** |
-| `EDDF` Frankfurt | Europe | 62,604 | 3.0% | 0.9370 | 0.3465 | +13.6% | **+22.5%** |
-| `LIML` Milan Linate | Europe | 62,008 | 4.4% | 0.8848 | 0.2428 | +7.6% | **+15.7%** |
-| `EGLL` London Heathrow | Europe | 61,816 | 2.3% | 0.9061 | 0.2370 | −29.5% | **+8.4%** |
-| `KSFO` San Francisco | North America (marine) | 62,561 | 0.49% | 0.7683 | 0.0121 | −236.8% | **−1.5%** |
-| `OMDB` Dubai | Middle East (desert) | 53,853 | 0.26% | 0.9032 | 0.0664 | −61.9% | **−2.5%** |
+| Airport | Region | LIFR rate | ROC-AUC | PR-AUC | Zero-shot BSS | LOSO prior-shift BSS |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| `UCFO` Osh | Central Asia | 10.9% | 0.9180 | 0.5763 | +38.4% | +40.4% |
+| `UCFM` Bishkek | Central Asia | 7.5% | 0.9343 | 0.5418 | +38.2% | +37.3% |
+| `KJFK` New York | North America | 2.8% | 0.9357 | 0.4143 | +18.9% | +22.8% |
+| `EDDF` Frankfurt | Europe | 3.0% | 0.9370 | 0.3465 | +13.6% | +22.5% |
+| `LIML` Milan Linate | Europe | 4.4% | 0.8848 | 0.2428 | +7.6% | +15.7% |
+| `EGLL` London Heathrow | Europe | 2.3% | 0.9061 | 0.2370 | −29.5% | +8.4% |
+| `KSFO` San Francisco | Marine | 0.49% | 0.7683 | 0.0121 | −236.8% | −1.5% |
+| `OMDB` Dubai | Desert | 0.26% | 0.9032 | 0.0664 | −61.9% | −2.5% |
 
 </details>
 
-### 4. 365-Day `KJFK` Duel vs Official US NWS TAFs (`data/eval/kjfk_1y_vs_taf.json`)
-
-Using **all 12/12 months** of official US National Weather Service TAFs from IEM (`21,268` unique TAF lines, `PROB30` strictly separated from prevailing `BASE`, exact synoptic `00/06/12/18 UTC + 30h` expiration).
-
-- **All forecast-hour rows (`n = 34,926`, `365` days, LIFR `2.82%`)**:
-  - `kz_oos_prior_shift`: Brier `0.02068`, LogLoss **`0.07783`**, PR-AUC `0.4197`, ROC-AUC `0.9366`
-  - `kz_zero_shot`: Brier `0.02160`, LogLoss `0.08138`, PR-AUC **`0.4495`**, ROC-AUC **`0.9430`**
-  - `nws_taf_loso_3state` *(out-of-sample)*: Brier **`0.01977`**, LogLoss `0.09344`, PR-AUC `0.3153`, ROC-AUC `0.6588`
-  - `nws_taf_base (0.05 / 0.95)`: Brier `0.02190`, LogLoss `0.11478`, PR-AUC `0.3167`, ROC-AUC `0.7180`
-  - Day-blocked bootstrap (`kz_oos_prior_shift` vs `nws_taf_loso_3state`): `ΔBrier = −0.00091` (95% CI `[−0.00411, +0.00231]`, **two-sided `p = 0.5588`** — statistical tie on Brier, while KZ decisively wins LogLoss, PR-AUC, and ROC-AUC).
-- **Unique valid hours (`n = 8,733`, nowcast `0.75–5.75h`)**: Brier `0.01772` vs `0.01677` (`p = 0.5242`), LogLoss **`0.06622`** vs `0.07875`, PR-AUC **`0.5499`** (ZS `0.5765`) vs `0.4312`, ROC-AUC **`0.9558`** (ZS `0.9601`) vs `0.7597`.
+Source: [`foreign_1y_validation.json`](data/eval/foreign_1y_validation.json).
 
 ---
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-  A["NOAA GFS 0.25°<br/>(dynamical.org, CC BY 4.0)"] --> D["Physics & Stagnation Features<br/>(T80−T2 inversion, T−Td, calm streak)"]
-  B["ECMWF IFS ENS 0.25°<br/>(51 members)"] --> D
-  C["METAR / SPECI<br/>(AWC / IEM, +15m causal cutoff)"] --> D
-  D --> E["LightGBM + Horizon Calibration<br/>+ Monotonicity (CAT-LOW ≤ LIFR ≤ IFR)"]
-  E --> F["GitHub Actions 6h Live Inference<br/>(SHA-256 verified model-v2)"]
-  F --> G["GitHub Pages React UI<br/>& FastAPI / Docker"]
-  H["kz-taf-logger<br/>(19 KZ + 5 foreign airports)"] --> I["Live Prospective Scorecard<br/>(activates ≥24h, ≥7d, ≥10 LIFR)"]
+  A[GFS 0.25°] --> D[Physics & stagnation features]
+  B[ECMWF IFS ENS 51m] --> D
+  C[METAR / SPECI] --> D
+  D --> E[LightGBM + calibration]
+  E --> F[6h GitHub Actions]
+  F --> G[GitHub Pages UI & FastAPI]
+  H[kz-taf-logger] --> I[Live scorecard]
 ```
 
----
+Causal cutoffs are fixed across both training and live inference:
 
-## Anti-Leakage & Verification Contract
+- `GFS`: `init_time + 5h15m`
+- `ECMWF IFS`: `init_time + 7h` (cycles never mixed)
+- `METAR`: `obs_utc + 15m` in archives; actual `receiptTime` live (hidden when older than 2h)
+- Hourly targets use `floor("h")`; observed features use backward `merge_asof` (`obs_utc <= issue_time`)
+- `models/bundle.pkl` is SHA-256 verified against `models/bundle.json` before unpickling
 
-- **Strict causal availability**: `GFS` uses `init_time + 5h15m`, `ECMWF IFS` uses `init_time + 7h`, and `METAR` uses `obs_utc + 15m` (live: actual `receiptTime`, dropped after 2h staleness).
-- **No future rounding**: hourly targets use `floor("h")`, observed features use backward `merge_asof` (`obs_utc <= issue_time`), and `IFS` cycles are never mixed.
-- **Artifact integrity**: `models/bundle.pkl` SHA-256 is verified against `models/bundle.json` before unpickling; API and frontend validate snapshot monotonicity, timestamps, and non-synthetic status.
-- **Independent audits**: Audited adversarially across multiple blind passes. Issues caught and fixed include `PROB30` vs `BASE` separation, exact 30h synoptic TAF expiration, `dbPopTime` causality, prior-TAF fallback, conservative `BECMG` worsening, `LOSO OOS` recalibration, `station_idx` marginalization, and `workflow_run` Pages auto-deploy.
+### Known limitations
 
----
-
-## Known Limitations
-
-- The `2025-05` – `2026-12` Kazakhstan holdout was examined during development (prospective forward-in-time verification runs via `kz-taf-logger`).
-- The Kazakhstan vs TAF benchmark covers **1 winter month (December 2026)** because free AWC archives retain ~30 days.
-- At `KJFK`, routine NWS TAFs issue ~12 min after the `05:15Z/11:15Z/17:15Z/23:15Z` GFS cutoff, creating a ~2.3h issuance-clock lag for TAFs under strict causality.
-- Zero-shot Brier degrades on ultra-rare marine/desert regimes (`KSFO` `0.49%`, `OMDB` `0.26%` with a Mar–Apr IEM feed outage).
-- `src/kz_minima/metar_parser.py` is metric-only (US `SM` parsing is isolated in the evaluation scripts).
+- Kazakhstan vs TAF covers one winter month (free AWC archives keep ~30 days); longer verification is accumulating in `kz-taf-logger`.
+- At `KJFK`, routine NWS TAFs issue ~12 min after the `05:15/11:15/17:15/23:15Z` GFS cutoff, adding ~2.3h issuance lag under strict causality.
+- Without local retraining, Brier degrades on rare marine/desert fog regimes (`KSFO`, `OMDB`).
+- `src/kz_minima/metar_parser.py` is metric-only; US statute-mile parsing lives inside the evaluation scripts.
 
 ---
 
-## Quickstart & Reproduction
+## Running locally
 
 ```bash
-# Install with runtime & dev dependencies
 pip install -e ".[etl,ml,api,dev]"
-
-# Run unit & leakage tests (28 tests)
 pytest tests/ -v
 
-# Run local FastAPI server + React dashboard
+# API + dashboard
 uvicorn kz_minima.api.main:app --reload
 cd web && npm ci && npm run dev
 
-# Reproduce evaluations (requires local processed datasets)
+# Reproduce benchmarks (requires local processed datasets)
 python scripts/eval_taf_dec2026.py
 python scripts/eval_taf_dec2026_breakdown.py
 python scripts/eval_foreign_1y.py
 python scripts/eval_kjfk_1y_vs_taf.py
 ```
 
-Note: The Python package inside `src/` remains `kz_minima` to preserve backward compatibility with the serialized `model-v2` release bundle (`SHA-256: abf52ff7...`).
+The Python package inside `src/` stays named `kz_minima` for compatibility with the serialized `model-v2` release bundle.
 
 ---
 
-## Attribution & License
+## Data & License
 
-Data sources: NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet (IEM)](https://mesonet.agron.iastate.edu/), and [Aviation Weather Center (AWC)](https://aviationweather.gov/).
-
-Code licensed under the [MIT License](LICENSE).
+Weather data from NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and [Aviation Weather Center](https://aviationweather.gov/). Code is released under the [MIT License](LICENSE).
