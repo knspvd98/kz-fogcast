@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "kz-fogcast: Probabilistic Fog and Low-Ceiling Forecast for Kazakhstan Airports"
+message: "If you use this software or evaluation artifacts, please cite it as below."
+type: software
+authors:
+  - given-names: Dias
+    family-names: Konyspayev
+    orcid: "https://orcid.org/0009-0006-0332-6200"
+repository-code: "https://github.com/knspvd98/kz-fogcast"
+url: "https://knspvd98.github.io/kz-fogcast/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - aviation-weather
+  - fog-forecasting
+  - probabilistic-forecasting
+  - metar
+  - taf
+  - lightgbm
+  - gfs
+  - ecmwf
+  - kazakhstan
