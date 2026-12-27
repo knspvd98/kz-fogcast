@@ -160,6 +160,12 @@ def expand_taf_hourly(raw_taf: str, issue_time_iso: str) -> list[dict]:
                     vis = seg.vis_m
                 if seg.ceiling_ft is not None or seg.sky_cleared:
                     ceil = seg.ceiling_ft
+            elif seg.kind == "BECMG" and seg.start_utc <= at < seg.end_utc:
+                # Apply worsening conservatively from the start of the BECMG window.
+                if seg.vis_m is not None and (vis is None or seg.vis_m < vis):
+                    vis = seg.vis_m
+                if seg.ceiling_ft is not None and (ceil is None or seg.ceiling_ft < ceil):
+                    ceil = seg.ceiling_ft
         return vis, ceil
 
     def below(vis, ceil, v_limit=1600, c_limit=500):

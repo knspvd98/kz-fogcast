@@ -124,12 +124,15 @@ export function KzMap({ airports, selectedIcao, onSelect }: Props) {
       marker.bindTooltip(tooltip, { direction: "top", offset: [0, -6] });
 
       if (isHighRisk || isSelected) {
-        marker.bindTooltip(`${a.icao} ${(a.peak_lifr_12h * 100).toFixed(0)}%`, {
-          permanent: true,
-          direction: "right",
-          offset: [10, 0],
-          className: "kz-airport-label",
-        });
+        L.marker([a.lat, a.lon], {
+          interactive: false,
+          icon: L.divIcon({
+            className: "kz-airport-label",
+            html: `${a.icao} ${(a.peak_lifr_12h * 100).toFixed(0)}%`,
+            iconSize: [72, 14],
+            iconAnchor: [-10, 7],
+          }),
+        }).addTo(group);
       }
 
       marker.on("click", () => onSelect(a.icao));

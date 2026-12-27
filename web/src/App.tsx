@@ -25,33 +25,6 @@ const MODEL_LABELS: Record<string, string> = {
   raw_gfs_heuristic: "Raw GFS rule",
 };
 
-const DEC_2026_ARCHIVE_DUEL = [
-  {
-    name: "Model (v2_routed)",
-    note: "Frozen on 2025-04-30",
-    brier: 0.07456,
-    prAuc: 0.4525,
-    rocAuc: 0.8591,
-    highlight: true,
-  },
-  {
-    name: "TAF optimal (3-state)",
-    note: "Probabilities fit in-sample on Dec 2026",
-    brier: 0.08295,
-    prAuc: 0.2671,
-    rocAuc: 0.7615,
-    highlight: false,
-  },
-  {
-    name: "TAF base",
-    note: "Base forecast only (0.05 / 0.95)",
-    brier: 0.09602,
-    prAuc: 0.2005,
-    rocAuc: 0.5948,
-    highlight: false,
-  },
-];
-
 function exceptionBadge(a: AirportData): { label: string; cls: string } | null {
   const m = a.current_metar;
   if (!m) return null;
@@ -394,64 +367,49 @@ export function App() {
         )}
 
         {tab === "duel" && (
-          <div className="space-y-4">
-            <section className="rounded-xl border border-black/8 bg-white p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-sm font-medium text-[#141415]">
-                  Model vs official TAF forecasts
-                </h2>
-                <span className="font-mono text-xs text-[#737373] tabular-nums">
-                  Nov 27 – Dec 27, 2026 · 31,209 airport-hours
-                </span>
+          <section className="rounded-xl border border-black/8 bg-white p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-sm font-medium text-[#141415]">
+                Prospective comparison vs official TAF
+              </h2>
+              <span className="font-mono text-xs text-[#737373] tabular-nums">
+                {scorecard?.n_paired_hours ?? 0} h · {scorecard?.sample_days ?? 0} days
+              </span>
+            </div>
+            {scorecard?.status === "active" && scorecard.overall ? (
+              <div className="mt-5 grid gap-6 sm:grid-cols-4">
+                <div>
+                  <div className="text-xs text-[#737373]">Paired hours</div>
+                  <div className="mt-1 font-mono text-2xl font-medium tabular-nums">
+                    {scorecard.n_paired_hours}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[#737373]">Model Brier ↓</div>
+                  <div className="mt-1 font-mono text-2xl font-medium text-[#141415] tabular-nums">
+                    {scorecard.overall.model_brier.toFixed(4)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[#737373]">TAF base Brier ↓</div>
+                  <div className="mt-1 font-mono text-2xl font-medium text-[#525252] tabular-nums">
+                    {scorecard.overall.taf_base_brier.toFixed(4)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[#737373]">TAF any Brier ↓</div>
+                  <div className="mt-1 font-mono text-2xl font-medium text-[#525252] tabular-nums">
+                    {scorecard.overall.taf_any_brier.toFixed(4)}
+                  </div>
+                </div>
               </div>
-              <p className="mt-2 text-[13px] text-[#525252]">
-                Across 30 days in December 2026, the frozen model achieved lower LIFR forecast error
-                than both base TAF and in-sample calibrated 3-state TAF (p = 0.011).
+            ) : (
+              <p className="mt-3 text-[13px] text-[#525252]">
+                Collecting strictly prospective pairs issued before valid time. Scorecard activates
+                after at least 24 paired airport-hours across 7 days and 10 observed LIFR events.
               </p>
-
-              <div className="mt-5 overflow-x-auto">
-                <table className="w-full text-left text-xs tabular-nums">
-                  <thead className="border-b border-black/8 text-[#737373]">
-                    <tr>
-                      <th className="py-2 pr-4 font-normal">Source</th>
-                      <th className="py-2 px-3 text-right font-normal">Brier ↓</th>
-                      <th className="py-2 px-3 text-right font-normal">PR-AUC ↑</th>
-                      <th className="py-2 pl-3 text-right font-normal">ROC-AUC ↑</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-black/6">
-                    {DEC_2026_ARCHIVE_DUEL.map((row) => (
-                      <tr
-                        key={row.name}
-                        className={row.highlight ? "font-medium text-[#141415]" : "text-[#525252]"}
-                      >
-                        <td className="py-3 pr-4">
-                          <div>{row.name}</div>
-                          <div className="mt-0.5 text-[11px] font-normal text-[#737373]">
-                            {row.note}
-                          </div>
-                        </td>
-                        <td className="py-3 px-3 text-right font-mono">{row.brier.toFixed(5)}</td>
-                        <td className="py-3 px-3 text-right font-mono">{row.prAuc.toFixed(4)}</td>
-                        <td className="py-3 pl-3 text-right font-mono">{row.rocAuc.toFixed(4)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <section className="rounded-xl border border-black/8 bg-white px-6 py-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-[#525252]">Live prospective tracker</span>
-                <span className="font-mono text-[#737373] tabular-nums">
-                  {scorecard?.status === "active" && scorecard.overall
-                    ? `${scorecard.n_paired_hours} h · Brier ${scorecard.overall.model_brier}`
-                    : `${scorecard?.n_paired_hours ?? 0} h across ${scorecard?.sample_days ?? 0} days`}
-                </span>
-              </div>
-            </section>
-          </div>
+            )}
+          </section>
         )}
 
         {tab === "accuracy" && (
@@ -466,7 +424,8 @@ export function App() {
                 )}
               </div>
               <p className="mt-2 text-[13px] text-[#525252]">
-                Evaluated on unseen data predicting LIFR (visibility &lt;1600 m or ceiling &lt;500 ft).
+                Holdout period predicting LIFR (visibility &lt;1600 m or ceiling &lt;500 ft). Inspected
+                during development; not a blind final test set.
               </p>
 
               {orderedBacktestRows.length > 0 ? (
@@ -612,7 +571,7 @@ export function App() {
       </main>
 
       <footer className="mx-auto max-w-6xl px-6 pb-8 pt-2 text-[11px] text-[#737373]">
-        Research prototype
+        Research prototype · Data: NOAA GFS &amp; ECMWF IFS via dynamical.org (CC BY 4.0), IEM ASOS, AWC
       </footer>
     </div>
   );

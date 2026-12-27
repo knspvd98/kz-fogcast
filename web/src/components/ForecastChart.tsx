@@ -109,7 +109,7 @@ export function ForecastChart({ forecast }: Props) {
               <Line
                 type="stepAfter"
                 dataKey="tafLifr"
-                name="TAF LIFR flag"
+                name="TAF LIFR (BASE/TEMPO)"
                 stroke="#0f172a"
                 strokeWidth={1.5}
                 strokeDasharray="4 3"

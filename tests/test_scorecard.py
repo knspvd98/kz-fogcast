@@ -64,3 +64,58 @@ def test_pair_selection_and_cancellation(tmp_path):
     assert score() == 0
     for pct in (30, 40):
         assert _taf_any_prob(dict(taf_base_lifr=False, taf_any_lifr=True, tempo_prob_pct=pct)) == pct / 100
+
+
+def test_dbpoptime_and_zero_event_guard(tmp_path):
+    metar, taf, history = [tmp_path / k for k in ["metar", "taf", "history"]]
+    for folder in metar, taf, history:
+        folder.mkdir()
+    model_id = "f" * 64
+    metar_rows, taf_rows = [], []
+    for day in range(1, 9):
+        issue = f"2026-12-{day:02}T05:15:00Z"
+        valid = f"2026-12-{day:02}T06:00:00Z"
+        obs_fetched = f"2026-12-{day:02}T07:30:00Z"
+        # Released and ingested at AWC before 05:15Z, even though poller fetched at 07:59Z
+        taf_rows.append(
+            dict(
+                icaoId="UAAA",
+                issueTime=f"2026-12-{day:02}T05:05:00Z",
+                dbPopTime=f"2026-12-{day:02}T05:08:00Z",
+                fetched_at_utc=f"2026-12-{day:02}T07:59:00Z",
+                rawTAF=f"TAF UAAA {day:02}0505Z {day:02}06/{day + 1:02}06 9999 CAVOK",
+            )
+        )
+        for j in range(4):
+            h = 6 + j
+            v = f"2026-12-{day:02}T{h:02}:00:00Z"
+            metar_rows.append(
+                dict(
+                    icaoId="UAAA",
+                    reportTime=v,
+                    fetched_at_utc=f"2026-12-{day:02}T{h + 1:02}:00:00Z",
+                    rawOb=f"METAR UAAA {day:02}{h:02}00Z 10002MPS 9999 CAVOK",
+                )
+            )
+        snap = dict(
+            generated_at_utc=issue,
+            model_issue_utc=issue,
+            model_mode="lightgbm_v2_routed",
+            model_sha256=model_id,
+            is_synthetic=False,
+            airports={
+                "UAAA": {
+                    "forecast": [
+                        dict(valid_utc=f"2026-12-{day:02}T{6 + j:02}:00:00Z", p_lifr=0.01) for j in range(4)
+                    ]
+                }
+            },
+        )
+        (history / f"d{day}.json").write_text(json.dumps(snap))
+    (metar / "m.jsonl").write_text("\n".join(json.dumps(r) for r in metar_rows))
+    (taf / "t.jsonl").write_text("\n".join(json.dumps(r) for r in taf_rows))
+    out = build_scorecard(
+        metar, taf, history, tmp_path / "score.json", model_id, pd.Timestamp("2026-12-20T00:00:00Z")
+    )
+    assert out["n_paired_hours"] == 32
+    assert out["status"] == "accumulating"

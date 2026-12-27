@@ -55,7 +55,7 @@ async function load<T>(path: string, file: string, valid: (data: T) => boolean):
       // A static deployment may still have a usable snapshot.
     }
   }
-  throw new Error("Нет корректных данных " + file);
+  throw new Error("No valid data for " + file);
 }
 
 export function loadSnapshot() {

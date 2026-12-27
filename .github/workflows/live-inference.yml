@@ -80,7 +80,30 @@ jobs:
         if: steps.check_cycle.outputs.skip != 'true'
         run: python -m kz_minima.inference.run_live
 
+      - name: Check forecast snapshot contract
+        run: |
+          python - <<'PY'
+          from kz_minima.api.main import full_snapshot, backtest_metrics
+          full_snapshot()
+          backtest_metrics()
+          PY
+
+      - name: Commit forecast snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/snapshots/latest.json public/snapshots/history/
+          if git diff --cached --quiet; then
+            echo "No forecast snapshot changes."
+            exit 0
+          fi
+          git commit -m "chore(snapshots): live inference $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
+
       - name: Read observation archive
+        continue-on-error: true
+        id: checkout_logger
         uses: actions/checkout@v4
         with:
           repository: ${{ vars.KZ_TAF_LOGGER_REPO || format('{0}/kz-taf-logger', github.repository_owner) }}
@@ -92,26 +115,21 @@ jobs:
             data/taf
 
       - name: Update prospective scores
+        if: steps.checkout_logger.outcome == 'success'
+        continue-on-error: true
         run: python -m kz_minima.duel.scorecard --logger-data .logger/data
 
-      - name: Check publication contract
-        run: |
-          python - <<'PY'
-          from kz_minima.api.main import full_snapshot, backtest_metrics, duel_scorecard
-          full_snapshot()
-          backtest_metrics()
-          duel_scorecard()
-          PY
-
-      - name: Commit snapshots
+      - name: Commit scorecard if updated
+        if: steps.checkout_logger.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/snapshots/
+          git add public/snapshots/scorecard.json
           if git diff --cached --quiet; then
-            echo "No snapshot changes."
+            echo "No scorecard changes."
             exit 0
           fi
-          git commit -m "chore(snapshots): live inference $(date -u +%Y-%m-%dT%H:%MZ)"
+          python -c "from kz_minima.api.main import duel_scorecard; duel_scorecard()"
+          git commit -m "chore(scorecard): update $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push

@@ -22,6 +22,7 @@ from kz_minima.taf_parser import expand_taf_hourly
 
 MIN_PAIRED_HOURS_ACTIVE = 24
 MIN_SAMPLE_DAYS = 7
+MIN_POSITIVE_EVENTS_ACTIVE = 10
 
 
 def _iter_jsonl(path: Path):
@@ -94,17 +95,18 @@ def build_scorecard(
         for rec in _iter_jsonl(p):
             issue = _utc(rec.get("issueTime"))
             fetched = _utc(rec.get("fetched_at_utc"))
+            available = _utc(rec.get("dbPopTime")) or fetched
             st, raw = rec["icaoId"], rec.get("rawTAF")
-            if issue is None or fetched is None or not issue <= fetched <= now:
+            if issue is None or fetched is None or available is None or not issue <= fetched <= now:
                 continue
             if not isinstance(raw, str) or st not in raw.split()[:4]:
                 continue
             if "CNL" in raw.rstrip("= ").split():
-                cancellations[st].append((issue, fetched))
+                cancellations[st].append((issue, available))
                 continue
             try:
                 for hr in expand_taf_hourly(raw, issue.isoformat()):
-                    forecasts[st, pd.Timestamp(hr["valid_utc"])].append((issue, fetched, hr))
+                    forecasts[st, pd.Timestamp(hr["valid_utc"])].append((issue, available, hr))
             except (ValueError, OverflowError):
                 continue
 
@@ -164,6 +166,15 @@ def build_scorecard(
 
     def save(result):
         result["model_sha256"] = model_sha256
+        if out_path.exists():
+            try:
+                prev = json.loads(out_path.read_text(encoding="utf-8"))
+                prev_cmp = {k: v for k, v in prev.items() if k != "generated_at_utc"}
+                if prev_cmp == result and isinstance(prev.get("generated_at_utc"), str):
+                    result["generated_at_utc"] = prev["generated_at_utc"]
+                    return result
+            except (OSError, ValueError):
+                pass
         result["generated_at_utc"] = now.isoformat()
         out_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = out_path.with_suffix(".tmp")
@@ -173,13 +184,21 @@ def build_scorecard(
         tmp.replace(out_path)
         return result
 
-    if len(paired) < MIN_PAIRED_HOURS_ACTIVE or sample_days < MIN_SAMPLE_DAYS:
+    n_positive = int(paired["obs_lifr"].sum()) if len(paired) else 0
+    if (
+        len(paired) < MIN_PAIRED_HOURS_ACTIVE
+        or sample_days < MIN_SAMPLE_DAYS
+        or n_positive < MIN_POSITIVE_EVENTS_ACTIVE
+    ):
         return save(
             {
                 "status": "accumulating",
                 "n_paired_hours": len(paired),
                 "sample_days": sample_days,
-                "note": "Для сравнения нужны минимум 24 пары за 7 разных дней.",
+                "note": (
+                    f"Requires >= {MIN_PAIRED_HOURS_ACTIVE} paired hours across "
+                    f">= {MIN_SAMPLE_DAYS} days and >= {MIN_POSITIVE_EVENTS_ACTIVE} LIFR events."
+                ),
                 "by_airport": {},
             }
         )

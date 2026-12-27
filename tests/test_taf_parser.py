@@ -49,6 +49,16 @@ def test_fm_cavok_and_becmg_nsc_clear_old_ceiling_and_cnl():
     assert rows_fm[2]["base_ceiling_ft"] is None
     assert rows_fm[2]["taf_base_lifr"] is False
 
+    # BECMG worsening applies conservatively from the start of the transition window
+    rows_worsen = expand_taf_hourly(
+        "TAF UACC 010000Z 0100/0106 9999 SCT030 BECMG 0102/0104 0300 FZFG VV001",
+        "2026-01-01T00:00:00Z",
+    )
+    assert rows_worsen[1]["taf_base_lifr"] is False
+    assert rows_worsen[2]["taf_base_lifr"] is True
+    assert rows_worsen[3]["taf_base_lifr"] is True
+    assert rows_worsen[4]["taf_base_lifr"] is True
+
 
 def test_fm_inside_hour_at_year_boundary_and_probability_binding():
     issue = "2026-12-31T23:00:00Z"
