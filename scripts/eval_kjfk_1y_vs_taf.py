@@ -144,15 +144,19 @@ def expand_iem_tafs_hourly(taf_df: pd.DataFrame) -> dict[pd.Timestamp, list[tupl
     for product_id, grp in taf_df.groupby("product_id"):
         grp = grp.sort_values("fx_dt")
         issue_ts = grp["valid_dt"].iloc[0]
-        prev = grp[grp["is_tempo"] == False]  # noqa: E712
-        temps = grp[grp["is_tempo"] == True]  # noqa: E712
+        # Strictly separate prevailing groups (Observation/Forecast) from TEMPO/PROB30!
+        ftype = grp["ftype"].astype(str) if "ftype" in grp.columns else pd.Series("", index=grp.index)
+        prev = grp[ftype.isin(["Observation", "Forecast"])].drop_duplicates(subset=["fx_dt"], keep="last")
+        temps = grp[(grp["is_tempo"] == True) | ftype.str.startswith("Prob")]  # noqa: E712
         if prev.empty:
             continue
+
+        # Exact synoptic 30h expiration for KJFK (00/06/12/18 UTC + 30h)
+        nom_end = (issue_ts + pd.Timedelta(hours=1)).floor("6h") + pd.Timedelta(hours=30)
 
         # Build prevailing segments [start, next_start)
         prev_starts = list(prev["fx_dt"])
         prev_lifr = [_row_is_lifr(v, sc, sl) for v, sc, sl in zip(prev["visibility"], prev["skyc"], prev["skyl"])]
-        bulletin_end = min(issue_ts + pd.Timedelta(hours=30), max(prev_starts) + pd.Timedelta(hours=8))
 
         temp_windows = []
         for _, tr in temps.iterrows():
@@ -161,12 +165,12 @@ def expand_iem_tafs_hourly(taf_df: pd.DataFrame) -> dict[pd.Timestamp, list[tupl
                 temp_windows.append((tr["fx_dt"], tr["fx_end_dt"]))
 
         h = issue_ts.ceil("h")
-        while h <= bulletin_end:
+        while h < nom_end:
             # Prevailing state at hour h (check any transition within [h, h+1h))
             active_base = False
             found_base = False
             for i, st_t in enumerate(prev_starts):
-                en_t = prev_starts[i + 1] if i + 1 < len(prev_starts) else bulletin_end + pd.Timedelta(hours=1)
+                en_t = prev_starts[i + 1] if i + 1 < len(prev_starts) else nom_end
                 if st_t < h + pd.Timedelta(hours=1) and en_t > h:
                     found_base = True
                     if prev_lifr[i]:
@@ -235,7 +239,13 @@ def _eval_frame(df: pd.DataFrame) -> dict:
     p_oracle = np.array([rates[int(s)] for s in state], dtype=np.float64)
     p_base = np.where(df["taf_base_lifr"] == 1, 0.95, 0.05).astype(np.float64)
     dates = df["valid_utc"].dt.date.to_numpy()
-    return {
+    models = {
+        "kz_zero_shot": _metrics(y, pm_zs),
+        "kz_oos_prior_shift": _metrics(y, pm_ps),
+        "nws_taf_oracle_3state": _metrics(y, p_oracle),
+        "nws_taf_base": _metrics(y, p_base),
+    }
+    out = {
         "n_rows": int(len(df)),
         "n_lifr": int(y.sum()),
         "lifr_rate": round(float(y.mean()), 4),
@@ -244,15 +254,15 @@ def _eval_frame(df: pd.DataFrame) -> dict:
             "tempo_only": round(rates[1], 4),
             "base": round(rates[2], 4),
         },
-        "models": {
-            "kz_zero_shot": _metrics(y, pm_zs),
-            "kz_oos_prior_shift": _metrics(y, pm_ps),
-            "nws_taf_oracle_3state": _metrics(y, p_oracle),
-            "nws_taf_base": _metrics(y, p_base),
-        },
+        "models": models,
         "bootstrap_vs_oracle_zero_shot": _bootstrap(y, p_oracle, pm_zs, dates),
         "bootstrap_vs_oracle_oos_ps": _bootstrap(y, p_oracle, pm_ps, dates),
     }
+    if "p_nws_loso3" in df.columns:
+        p_loso3 = df["p_nws_loso3"].to_numpy(dtype=np.float64)
+        models["nws_taf_loso_3state"] = _metrics(y, p_loso3)
+        out["bootstrap_vs_loso3_oos_ps"] = _bootstrap(y, p_loso3, pm_ps, dates)
+    return out
 
 
 def main() -> None:
@@ -348,17 +358,24 @@ def main() -> None:
         acc += cf
     df["p_zs"] = acc / len(AIRPORTS)
 
-    # Strict LOSO out-of-sample prior-shift
+    # Strict LOSO out-of-sample prior-shift (KZ model) AND LOSO 3-state NWS TAF calibration
     p_ps = np.empty(len(df), dtype=np.float64)
+    p_nws_loso = np.empty(len(df), dtype=np.float64)
+    taf_state = np.where(df["taf_base_lifr"] == 1, 2, np.where(df["taf_any_lifr"] == 1, 1, 0))
     for s in ("DJF", "MAM", "JJA", "SON"):
-        val = df["season"] == s
+        val = (df["season"] == s).to_numpy()
         trn = ~val
-        p_ps[val.to_numpy()] = _prior_shift(
+        p_ps[val] = _prior_shift(
             df.loc[val, "p_zs"].to_numpy(dtype=np.float64),
             float(df.loc[trn, "p_zs"].mean()),
             float(df.loc[trn, "lifr"].mean()),
         )
+        y_trn = df.loc[trn, "lifr"].to_numpy(dtype=np.int32)
+        st_trn = taf_state[trn]
+        rates_trn = {k: float(y_trn[st_trn == k].mean()) if (st_trn == k).any() else 0.0 for k in (0, 1, 2)}
+        p_nws_loso[val] = [rates_trn[int(k)] for k in taf_state[val]]
     df["p_oos_ps"] = p_ps
+    df["p_nws_loso3"] = p_nws_loso
 
     uniq = df.sort_values("issue_time").drop_duplicates(subset=["valid_utc"], keep="last").copy()
 

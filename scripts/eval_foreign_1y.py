@@ -1,9 +1,9 @@
-"""Honest 12-month (2025-12 .. 2026-11) out-of-sample foreign validation across 6 metric-METAR airports.
+"""Honest 12-month (2025-12 .. 2026-11) out-of-sample foreign validation across 8 airports.
 
-Fixes all audit findings:
+Includes:
   - Exact 12-month window (no double-counted December).
-  - Explicitly evaluates the 6 metric-METAR airports (EDDF, EGLL, LIML, OMDB, UCFM, UCFO);
-    US airports (KSFO/KJFK) are excluded because metar_parser.py is metric-only (no SM parsing).
+  - 8 unseen foreign airports across 4 regions: EDDF, EGLL, LIML, OMDB, UCFM, UCFO, KSFO, KJFK
+    (US statute-mile visibility parsed via _parse_us_sm_vis_m; IEM FAA LIDs mapped to ICAO).
   - Reports marginalized predictions across all 19 KZ station_idx values (so unseen airports
     do NOT silently impersonate UAAA/station_idx=0).
   - Uses strict OUT-OF-SAMPLE Leave-One-Season-Out (LOSO) and chronological H1 -> H2 splits
