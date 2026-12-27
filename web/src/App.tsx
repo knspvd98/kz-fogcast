@@ -393,7 +393,13 @@ export function App() {
                   {(() => {
                     const boot = archiveDuel.bootstrap_day_blocked;
                     const pVal = boot?.p_value_two_sided ?? boot?.p_value_model_better;
-                    if (!boot || !Number.isFinite(boot.delta_brier_taf_minus_model)) {
+                    if (
+                      !boot ||
+                      !Number.isFinite(boot.n_boot) ||
+                      !Number.isFinite(boot.delta_brier_taf_minus_model) ||
+                      !Number.isFinite(boot.ci_95_low) ||
+                      !Number.isFinite(boot.ci_95_high)
+                    ) {
                       return "Frozen model vs official KZ TAF with dbPopTime causality, prior-TAF fallback, and conservative BECMG.";
                     }
                     const pText = Number.isFinite(pVal)
@@ -459,9 +465,11 @@ export function App() {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-[#525252]">Live prospective tracker</span>
                 <span className="font-mono text-[#737373] tabular-nums">
-                  {scorecard?.status === "active" && scorecard.overall
-                    ? `${scorecard.n_paired_hours} h · Brier ${scorecard.overall.model_brier.toFixed(4)}`
-                    : `${scorecard?.n_paired_hours ?? 0} h · ${scorecard?.sample_days ?? 0} days (needs 24h / 7d / 10 LIFR)`}
+                  {!scorecard
+                    ? "Unavailable"
+                    : scorecard.status === "active" && scorecard.overall
+                      ? `${scorecard.n_paired_hours} h · Brier ${scorecard.overall.model_brier.toFixed(4)}`
+                      : `${scorecard.n_paired_hours} h · ${scorecard.sample_days ?? 0} days (needs 24h / 7d / 10 LIFR)`}
                 </span>
               </div>
             </section>

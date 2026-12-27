@@ -10,7 +10,7 @@ repository-code: "https://github.com/knspvd98/kz-fogcast"
 url: "https://knspvd98.github.io/kz-fogcast/"
 doi: "10.5281/zenodo.25693575"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-27"
 keywords:
   - aviation-weather
