@@ -87,3 +87,11 @@ def test_recent_weather_vcfg_and_sanity_bounds():
     p_bcfg = parse_metar("UAAA 101200Z 02002MPS 0500 FZFG BCFG M05/M05 Q1020")
     assert p_bcfg.has_fzfg is True
     assert p_bcfg.has_fg is True
+
+
+def test_auto_cloud_triple_slash_suffix_parsed():
+    p = parse_metar("LIML 240050Z AUTO VRB02KT 2900 BR BKN002/// BKN081/// 08/08 Q1009")
+    assert p.vis_m == 2900
+    assert p.ceiling_ft == 200
+    assert p.lifr is True
+    assert p.cat_low is False

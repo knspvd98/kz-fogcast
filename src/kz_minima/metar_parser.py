@@ -14,7 +14,7 @@ _WIND_RE = re.compile(r"^(?:VRB|///|\d{3})(\d{2,3}|//)(?:G(\d{2,3}))?(MPS|KT)$")
 _WIND_VAR_RE = re.compile(r"^\d{3}V\d{3}$")
 _VIS_M_RE = re.compile(r"^(\d{4})(?:[NSWE]{1,2})?$")
 _RVR_RE = re.compile(r"^R\d{2}[LRC]?/")
-_CLOUD_RE = re.compile(r"^(FEW|SCT|BKN|OVC|VV)(\d{3}|///)(?:CB|TCU)?$")
+_CLOUD_RE = re.compile(r"^(FEW|SCT|BKN|OVC|VV)(\d{3}|///)(?:CB|TCU|///)?$")
 _TEMP_DEW_RE = re.compile(r"^(M?\d{2})/(M?\d{2}|//)$")
 _QNH_RE = re.compile(r"^Q(\d{4})$")
 

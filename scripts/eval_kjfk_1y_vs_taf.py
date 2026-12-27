@@ -153,8 +153,18 @@ def expand_iem_tafs_hourly(taf_df: pd.DataFrame) -> dict[pd.Timestamp, list[tupl
         if prev.empty:
             continue
 
-        # Exact synoptic 30h expiration for KJFK (00/06/12/18 UTC + 30h)
-        nom_end = (issue_ts + pd.Timedelta(hours=1)).floor("6h") + pd.Timedelta(hours=30)
+        # Synoptic 30h expiration for KJFK:
+        # Routine TAFs align to (issue_ts + 1h).floor("6h") + 30h.
+        # Amendments released before a synoptic hour keep the active cycle's expiration
+        # unless their own forecast groups extend into the next cycle.
+        is_amd = bool(grp["is_amendment"].iloc[0]) if "is_amendment" in grp.columns else False
+        max_fx = max(
+            grp["fx_dt"].max(),
+            grp["fx_end_dt"].dropna().max() if grp["fx_end_dt"].notna().any() else grp["fx_dt"].max(),
+        )
+        cycle_end = issue_ts.floor("6h") + pd.Timedelta(hours=30)
+        next_end = (issue_ts + pd.Timedelta(hours=1)).floor("6h") + pd.Timedelta(hours=30)
+        nom_end = cycle_end if (is_amd and max_fx <= cycle_end) else next_end
 
         # Build prevailing segments [start, next_start)
         prev_starts = list(prev["fx_dt"])

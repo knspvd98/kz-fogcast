@@ -19,10 +19,10 @@ Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, 
 
 Calibrated LightGBM classifiers trained on 2021–2025 operational forecast archives, evaluated across four setups:
 
-1. **Kazakhstan holdout** (`2025-05` – `2026-12`, 19 airports, 1.66M rows) — beats climatology, persistence, and raw GFS rules across all three visibility categories.
+1. **Kazakhstan holdout** (`2025-05` – `2026-12`, 19 airports, 1.66M rows) — beats climatology and persistence across all three visibility categories, and raw GFS rule on LIFR.
 2. **Kazakhstan vs official TAFs** (December 2026, 19 airports, 31 days) — lower Brier score than a calibrated 3-state TAF oracle (`p = 0.0034`).
-3. **Out-of-sample foreign transfer** (`2025-12` – `2026-11`, 8 unseen airports across 4 regions) — strong ranking without retraining (`ROC-AUC 0.909`, `OOS BSS +29.9%`); struggles only on ultra-rare marine and desert regimes (`KSFO`, `OMDB`).
-4. **Full year at `KJFK` vs US NWS TAFs** (`2025-12` – `2026-11`, 365 days) — zero US training data; ties LOSO-calibrated NWS TAFs on Brier (`p = 0.56`) while scoring better on LogLoss, PR-AUC, and ROC-AUC.
+3. **Out-of-sample foreign transfer** (`2025-12` – `2026-11`, 8 unseen airports across 4 regions) — strong ranking without retraining (`ROC-AUC 0.909`, `LOSO BSS +29.8%`, concentrated in Central Asian basins); struggles on rare marine and desert regimes (`KSFO`, `OMDB`).
+4. **Full year at `KJFK` vs US NWS TAFs** (`2025-12` – `2026-11`, 365 days) — zero US training data; no statistically significant Brier difference vs LOSO-calibrated NWS TAFs (`p = 0.56`), with better LogLoss and PR-AUC.
 
 ---
 
@@ -53,26 +53,26 @@ Across categories for `v2_routed`: `CAT-LOW` (`PR-AUC 0.2847`, `ECE 0.0019`), `L
 | TAF 3-state oracle (in-sample) | 0.08158 | 0.28275 | 0.2540 | 0.7559 |
 | TAF base (`0.05 / 0.95`) | 0.09474 | 0.35307 | 0.1869 | 0.5876 |
 
-Day-blocked bootstrap (10,000 resamples, 25,563 forecast-hour rows): `ΔBrier = +0.01076`, 95% CI `[+0.00362, +0.01877]`, two-sided `p = 0.0034`. On unique valid hours (`10,596` h): `0.05918` vs `0.07194` (`p < 0.0001`). Source: [`dec2026_taf_duel.json`](data/eval/dec2026_taf_duel.json), [`dec2026_taf_breakdown.json`](data/eval/dec2026_taf_breakdown.json).
+Day-blocked bootstrap (10,000 resamples, 25,563 forecast-hour rows): `ΔBrier = +0.01076`, 95% CI `[+0.00362, +0.01877]`, two-sided `p = 0.0034`. On unique valid hours (`10,596` h): `0.05918` vs `0.07194` (`p < 0.0002`). Source: [`dec2026_taf_duel.json`](data/eval/dec2026_taf_duel.json), [`dec2026_taf_breakdown.json`](data/eval/dec2026_taf_breakdown.json).
 
 ### One year at `KJFK` vs US NWS TAFs
 
-Full 12 months (`2025-12` – `2026-11`, 365 days, 34,926 forecast-hour rows). The model was trained only on Kazakhstan airports, marginalized over all 19 KZ `station_idx` values, and calibrated out-of-sample with leave-one-season-out (LOSO) prior-shift. NWS TAFs are parsed with `PROB30` separated from prevailing `BASE` and exact 30h synoptic expiration.
+Full 12 months (`2025-12` – `2026-11`, 365 days, 34,896 forecast-hour rows). The model was trained only on Kazakhstan airports, marginalized over all 19 KZ `station_idx` values, and calibrated out-of-sample with leave-one-season-out (LOSO) prior-shift. NWS TAFs separate `PROB30` from prevailing `BASE` and respect active cycle expirations for pre-synoptic amendments.
 
 | Forecast | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
 | :--- | ---: | ---: | ---: | ---: |
-| KZ model (zero-shot) | 0.02160 | 0.08138 | **0.4495** | **0.9430** |
-| KZ model (LOSO prior-shift) | 0.02068 | **0.07783** | 0.4197 | 0.9366 |
-| US NWS TAF (LOSO 3-state) | **0.01977** | 0.09344 | 0.3153 | 0.7273* |
-| US NWS TAF (`0.05 / 0.95`) | 0.02190 | 0.11478 | 0.3167 | 0.7180 |
+| KZ model (zero-shot) | 0.02162 | 0.08143 | **0.4495** | **0.9430** |
+| KZ model (LOSO prior-shift) | 0.02070 | **0.07789** | 0.4197 | 0.9366 |
+| US NWS TAF (LOSO 3-state) | **0.01979** | 0.09351 | 0.3154 | 0.6589* |
+| US NWS TAF (`0.05 / 0.95`) | 0.02192 | 0.11483 | 0.3167 | 0.7180 |
 
-*\*Oracle/unshifted ROC-AUC shown to avoid cross-fold shift distortion (pooled LOSO ROC-AUC is 0.6588).*
+*\*Pooled LOSO ROC-AUC (0.6589) is depressed by cross-season threshold shifts; the unshifted oracle 3-state ROC-AUC is 0.7273.*
 
-Brier difference vs LOSO-calibrated NWS TAF is not statistically significant (`Δ = −0.00091`, 95% CI `[−0.00411, +0.00231]`, `p = 0.5588`). On unique nowcast hours (`8,733` h, `0.75–5.75h`): Brier `0.01772` vs `0.01677` (`p = 0.5242`), LogLoss `0.06622` vs `0.07875`, PR-AUC `0.5499` vs `0.4312`. Source: [`kjfk_1y_vs_taf.json`](data/eval/kjfk_1y_vs_taf.json).
+Brier difference vs LOSO-calibrated NWS TAF is not statistically significant (`Δ = −0.00091`, 95% CI `[−0.00412, +0.00231]`, `p = 0.5584`). On unique nowcast hours (`8,733` h, `0.75–5.75h`): Brier `0.01773` vs `0.01677` (`p = 0.5240`), LogLoss `0.06622` vs `0.07875`, PR-AUC `0.5499` vs `0.4312`. Source: [`kjfk_1y_vs_taf.json`](data/eval/kjfk_1y_vs_taf.json).
 
 ### Foreign transfer (8 unseen airports, 12 months)
 
-Exact 12-month window (`2025-12` – `2026-11`, 490,376 rows), zero retraining, strict LOSO out-of-sample prior-shift and climatology. Overall: `ROC-AUC 0.9093`, zero-shot BSS `+20.4%`, LOSO prior-shift BSS `+29.9%` (`+39.7%` on unique hours).
+Exact 12-month window (`2025-12` – `2026-11`, 491,319 rows, 19,798 LIFR rows), zero retraining, retrospective LOSO prior-shift and climatology. Overall: `ROC-AUC 0.9090`, zero-shot BSS `+20.2%`, LOSO prior-shift BSS `+29.8%` (`+39.6%` on unique hours). Note that zero-shot gain is concentrated in Central Asian basins (`UCFO`, `UCFM`); outside them, prior-shift recalibration is required.
 
 <details>
 <summary>Per-airport results</summary>
@@ -83,8 +83,8 @@ Exact 12-month window (`2025-12` – `2026-11`, 490,376 rows), zero retraining, 
 | `UCFM` Bishkek | Central Asia | 7.5% | 0.9343 | 0.5418 | +38.2% | +37.3% |
 | `KJFK` New York | North America | 2.8% | 0.9357 | 0.4143 | +18.9% | +22.8% |
 | `EDDF` Frankfurt | Europe | 3.0% | 0.9370 | 0.3465 | +13.6% | +22.5% |
-| `LIML` Milan Linate | Europe | 4.4% | 0.8848 | 0.2428 | +7.6% | +15.7% |
-| `EGLL` London Heathrow | Europe | 2.3% | 0.9061 | 0.2370 | −29.5% | +8.4% |
+| `LIML` Milan Linate | Europe | 4.4% | 0.8841 | 0.2433 | +7.5% | +15.8% |
+| `EGLL` London Heathrow | Europe | 2.3% | 0.9047 | 0.2317 | −30.5% | +8.1% |
 | `KSFO` San Francisco | North America | 0.49% | 0.7683 | 0.0121 | −236.8% | −1.5% |
 | `OMDB` Dubai | Middle East | 0.26% | 0.9032 | 0.0664 | −61.9% | −2.5% |
 

@@ -310,7 +310,7 @@ export function App() {
         {snapshot && tab === "airport" && activeAirport && (
           <div className="space-y-4">
             <section className="rounded-xl border border-black/8 bg-white p-5">
-              <div className="flex flex-wrap items-start justify-between gap-6">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-3">
                     <select
@@ -390,18 +390,17 @@ export function App() {
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] text-[#525252] tabular-nums">
-                  Frozen model vs official KZ TAF with strict dbPopTime causality, prior-TAF
-                  fallback, and conservative BECMG. Day-blocked bootstrap (
-                  {archiveDuel.bootstrap_day_blocked.n_boot.toLocaleString()} resamples): ΔBrier = +
-                  {archiveDuel.bootstrap_day_blocked.delta_brier_taf_minus_model.toFixed(5)} (95% CI
-                  [{archiveDuel.bootstrap_day_blocked.ci_95_low.toFixed(5)},{" "}
-                  {archiveDuel.bootstrap_day_blocked.ci_95_high.toFixed(5)}], two-sided p ={" "}
-                  {(
-                    archiveDuel.bootstrap_day_blocked.p_value_two_sided ??
-                    archiveDuel.bootstrap_day_blocked.p_value_model_better ??
-                    0
-                  ).toFixed(4)}
-                  ).
+                  {(() => {
+                    const boot = archiveDuel.bootstrap_day_blocked;
+                    const pVal = boot?.p_value_two_sided ?? boot?.p_value_model_better;
+                    if (!boot || !Number.isFinite(boot.delta_brier_taf_minus_model)) {
+                      return "Frozen model vs official KZ TAF with dbPopTime causality, prior-TAF fallback, and conservative BECMG.";
+                    }
+                    const pText = Number.isFinite(pVal)
+                      ? `, two-sided p = ${pVal!.toFixed(4)}`
+                      : "";
+                    return `Frozen model vs official KZ TAF with dbPopTime causality, prior-TAF fallback, and conservative BECMG. Day-blocked bootstrap (${boot.n_boot.toLocaleString()} resamples): ΔBrier = +${boot.delta_brier_taf_minus_model.toFixed(5)} (95% CI [${boot.ci_95_low.toFixed(5)}, ${boot.ci_95_high.toFixed(5)}]${pText}).`;
+                  })()}
                 </p>
 
                 <div className="mt-5 overflow-x-auto">
