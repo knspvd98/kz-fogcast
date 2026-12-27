@@ -131,10 +131,25 @@ export interface ArchiveDuelReport {
   bootstrap_day_blocked: {
     n_boot: number;
     seed: number;
+    n_days?: number;
     delta_brier_taf_minus_model: number;
     ci_95_low: number;
     ci_95_high: number;
-    p_value_model_better: number;
+    p_value_one_sided?: number;
+    p_value_two_sided?: number;
+    p_value_model_better?: number;
+  };
+  unique_station_hours?: {
+    n_rows: number;
+    n_lifr: number;
+    lifr_base_rate: number;
+    models: Record<string, { brier: number; log_loss: number; pr_auc: number; roc_auc: number }>;
+    bootstrap_day_blocked: {
+      delta_brier_taf_minus_model: number;
+      ci_95_low: number;
+      ci_95_high: number;
+      p_value_two_sided: number;
+    };
   };
 }
 

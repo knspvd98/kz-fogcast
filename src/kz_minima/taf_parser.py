@@ -100,6 +100,7 @@ def expand_taf_hourly(raw_taf: str, issue_time_iso: str) -> list[dict]:
     cur_prob: int | None = None
 
     i = win_idx + 1
+    active_fm_start = win_start
     while i < len(tokens):
         t = tokens[i]
         m_fm = _FM_RE.match(t)
@@ -108,6 +109,7 @@ def expand_taf_hourly(raw_taf: str, issue_time_iso: str) -> list[dict]:
             cur_kind = "FM"
             cur_start = _resolve_day_hour(win_start, int(m_fm.group(1)), int(m_fm.group(2)))
             cur_start = cur_start.replace(minute=int(m_fm.group(3)))
+            active_fm_start = cur_start
             cur_end = win_end
             cur_toks = []
             cur_prob = None
@@ -125,7 +127,7 @@ def expand_taf_hourly(raw_taf: str, issue_time_iso: str) -> list[dict]:
             groups.append((cur_kind, cur_start, cur_end, cur_toks, cur_prob))
             cur_kind = "BECMG" if t == "BECMG" else "TEMPO"
             cur_prob = prob_val
-            cur_start, cur_end = win_start, win_end
+            cur_start, cur_end = active_fm_start, win_end
             if i + 1 < len(tokens):
                 m_w = _VALID_WIN_RE.match(tokens[i + 1])
                 if m_w:

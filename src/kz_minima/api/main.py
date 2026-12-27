@@ -162,6 +162,19 @@ def duel_scorecard() -> dict:
     return sc
 
 
+@app.get("/api/v1/duel/dec2026")
+def duel_dec2026() -> dict:
+    data = _read_json(SNAPSHOT_DIR / "dec2026_taf_duel.json")
+    if (
+        not data
+        or not _matches_model(data)
+        or not isinstance(data.get("models"), dict)
+        or not all(k in data["models"] for k in ("v2_routed", "taf_oracle_3state", "taf_base"))
+    ):
+        raise HTTPException(status_code=503, detail="Archive duel unavailable")
+    return data
+
+
 def _matches_model(payload):
     snap = _read_json(SNAPSHOT_DIR / "latest.json")
     return bool(

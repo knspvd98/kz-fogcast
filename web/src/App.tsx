@@ -42,7 +42,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("map");
   const [source, setSnapshot] = useState<Snapshot | null>(null);
   const [score, setScorecard] = useState<Scorecard | null>(null);
-  const [archiveDuel, setArchiveDuel] = useState<ArchiveDuelReport | null>(null);
+  const [archiveDuelRaw, setArchiveDuel] = useState<ArchiveDuelReport | null>(null);
   const [report, setBacktest] = useState<BacktestReport | null>(null);
   const [selectedIcao, setSelectedIcao] = useState<string>("UAAA");
   const [query, setQuery] = useState<string>("");
@@ -51,6 +51,10 @@ export function App() {
   const [now, setNow] = useState(Date.now);
   const snapshot = useMemo(() => source && currentView(source, now), [source, now]);
   const scorecard = score && (!source || source.model_sha256 === score.model_sha256) ? score : null;
+  const archiveDuel =
+    archiveDuelRaw && (!source || source.model_sha256 === archiveDuelRaw.model_sha256)
+      ? archiveDuelRaw
+      : null;
   const backtest = report && (!source || source.model_sha256 === report.model_sha256) ? report : null;
 
   useEffect(() => {
@@ -386,12 +390,18 @@ export function App() {
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] text-[#525252] tabular-nums">
-                  Frozen model vs official KZ TAF with strict dbPopTime causality and conservative
-                  BECMG. Day-blocked bootstrap ({archiveDuel.bootstrap_day_blocked.n_boot.toLocaleString()}{" "}
-                  resamples): ΔBrier = +{archiveDuel.bootstrap_day_blocked.delta_brier_taf_minus_model.toFixed(5)}{" "}
-                  (95% CI [{archiveDuel.bootstrap_day_blocked.ci_95_low.toFixed(5)},{" "}
-                  {archiveDuel.bootstrap_day_blocked.ci_95_high.toFixed(5)}], p ={" "}
-                  {archiveDuel.bootstrap_day_blocked.p_value_model_better.toFixed(4)}).
+                  Frozen model vs official KZ TAF with strict dbPopTime causality, prior-TAF
+                  fallback, and conservative BECMG. Day-blocked bootstrap (
+                  {archiveDuel.bootstrap_day_blocked.n_boot.toLocaleString()} resamples): ΔBrier = +
+                  {archiveDuel.bootstrap_day_blocked.delta_brier_taf_minus_model.toFixed(5)} (95% CI
+                  [{archiveDuel.bootstrap_day_blocked.ci_95_low.toFixed(5)},{" "}
+                  {archiveDuel.bootstrap_day_blocked.ci_95_high.toFixed(5)}], two-sided p ={" "}
+                  {(
+                    archiveDuel.bootstrap_day_blocked.p_value_two_sided ??
+                    archiveDuel.bootstrap_day_blocked.p_value_model_better ??
+                    0
+                  ).toFixed(4)}
+                  ).
                 </p>
 
                 <div className="mt-5 overflow-x-auto">
@@ -466,7 +476,10 @@ export function App() {
                 <h2 className="text-sm font-medium text-[#141415]">Holdout accuracy (LIFR)</h2>
                 {backtest?.holdout_start && backtest?.holdout_end && (
                   <span className="font-mono text-xs text-[#737373] tabular-nums">
-                    {backtest.holdout_start.slice(0, 7)} – {backtest.holdout_end.slice(0, 7)} · 1.66M rows
+                    {backtest.holdout_start.slice(0, 7)} – {backtest.holdout_end.slice(0, 7)}
+                    {backtest.overall_lifr?.v2_routed?.n
+                      ? ` · ${backtest.overall_lifr.v2_routed.n.toLocaleString()} rows`
+                      : ""}
                   </span>
                 )}
               </div>
