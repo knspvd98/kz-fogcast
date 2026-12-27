@@ -1,0 +1,83 @@
+{
+  "description": "Zero-shot stress test of frozen Kazakhstan nowcast model (station_idx=-1, GFS + METAR, no retraining) against official TAFs on 3 unseen foreign airports.",
+  "period_start": "2026-12-21T00:00:00Z",
+  "period_end": "2026-12-26T06:00:00Z",
+  "n_gfs_cycles": 22,
+  "n_taf_bulletins": 66,
+  "note": "Short 5-day foggy winter stress test (137 unique station-hours per airport). Transferability proof-of-concept, not a full multi-season validation.",
+  "model_mode": "nowcast",
+  "airports": {
+    "UCFM": {
+      "name": "Bishkek (KG)",
+      "n_unique_hours": 137,
+      "n_lifr": 71,
+      "lifr_rate": 0.518,
+      "model_zero_shot": {
+        "brier": 0.2646,
+        "log_loss": 0.79463,
+        "pr_auc": 0.8446,
+        "roc_auc": 0.7995
+      },
+      "taf_oracle_3state": {
+        "brier": 0.24177,
+        "log_loss": 0.67629,
+        "pr_auc": 0.5703,
+        "roc_auc": 0.5743
+      },
+      "taf_base": {
+        "brier": 0.39666,
+        "log_loss": 1.34083,
+        "pr_auc": 0.5665,
+        "roc_auc": 0.5727
+      }
+    },
+    "UCFO": {
+      "name": "Osh (KG)",
+      "n_unique_hours": 137,
+      "n_lifr": 68,
+      "lifr_rate": 0.496,
+      "model_zero_shot": {
+        "brier": 0.1878,
+        "log_loss": 0.55072,
+        "pr_auc": 0.7479,
+        "roc_auc": 0.8031
+      },
+      "taf_oracle_3state": {
+        "brier": 0.24922,
+        "log_loss": 0.69158,
+        "pr_auc": 0.5076,
+        "roc_auc": 0.5217
+      },
+      "taf_base": {
+        "brier": 0.44265,
+        "log_loss": 1.49127,
+        "pr_auc": 0.5019,
+        "roc_auc": 0.5109
+      }
+    },
+    "LIML": {
+      "name": "Milan Linate (IT)",
+      "n_unique_hours": 137,
+      "n_lifr": 67,
+      "lifr_rate": 0.489,
+      "model_zero_shot": {
+        "brier": 0.20909,
+        "log_loss": 0.60316,
+        "pr_auc": 0.7126,
+        "roc_auc": 0.7597
+      },
+      "taf_oracle_3state": {
+        "brier": 0.20727,
+        "log_loss": 0.60446,
+        "pr_auc": 0.6416,
+        "roc_auc": 0.7134
+      },
+      "taf_base": {
+        "brier": 0.33097,
+        "log_loss": 1.12591,
+        "pr_auc": 0.577,
+        "roc_auc": 0.6336
+      }
+    }
+  }
+}
