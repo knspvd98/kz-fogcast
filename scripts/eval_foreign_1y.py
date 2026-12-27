@@ -41,7 +41,30 @@ FOREIGN_STATIONS = {
     "EDDF": {"name": "Frankfurt (DE)", "lat": 50.0379, "lon": 8.5622, "elev": 111, "zone": "steppe"},
     "EGLL": {"name": "London Heathrow (GB)", "lat": 51.4700, "lon": -0.4543, "elev": 25, "zone": "caspian"},
     "OMDB": {"name": "Dubai (AE)", "lat": 25.2532, "lon": 55.3657, "elev": 19, "zone": "south"},
+    "KSFO": {"name": "San Francisco (US)", "lat": 37.6213, "lon": -122.3790, "elev": 4, "zone": "caspian"},
+    "KJFK": {"name": "New York JFK (US)", "lat": 40.6413, "lon": -73.7781, "elev": 4, "zone": "caspian"},
 }
+
+FAA_TO_ICAO = {"SFO": "KSFO", "JFK": "KJFK"}
+
+
+def _parse_us_sm_vis_m(raw: str) -> int | None:
+    """Parse US statute-mile visibility (e.g. P6SM, 10SM, 1 1/2SM, 3/4SM, M1/4SM) to meters."""
+    import re
+    m = re.search(r"(?:^|\s)(P|M)?(?:(\d+)\s+)?(\d+)/(\d+)SM(?:\s|$)", raw)
+    if m:
+        prefix, whole, num, den = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
+        miles = (int(whole) if whole else 0) + num / max(den, 1)
+        if prefix == "M":
+            miles = max(0.05, miles - 0.05)
+        return min(10000, int(round(miles * 1609.344)))
+    m2 = re.search(r"(?:^|\s)(P)?(\d+)SM(?:\s|$)", raw)
+    if m2:
+        miles = int(m2.group(2))
+        if m2.group(1) == "P":
+            return 10000
+        return min(10000, int(round(miles * 1609.344)))
+    return None
 
 
 def _prior_shift(p: np.ndarray, source_prior: float, target_prior: float) -> np.ndarray:
@@ -115,16 +138,28 @@ def main() -> None:
     raw_metar = pd.read_parquet(DATA_DIR / "foreign_metar_1y.parquet")
     obs_rows = []
     for st, ts_s, raw in zip(raw_metar["station"], raw_metar["valid"], raw_metar["metar"]):
+        st = FAA_TO_ICAO.get(st, st)
         if not isinstance(raw, str) or not raw.strip() or st not in FOREIGN_STATIONS:
             continue
         ts = pd.Timestamp(ts_s, tz="UTC")
         p = parse_metar(raw)
+        vis_m = p.vis_m
+        lifr = p.lifr
+        ifr = p.ifr_or_worse
+        cat_low = p.cat_low
+        if vis_m is None and st in ("KSFO", "KJFK"):
+            vis_m = _parse_us_sm_vis_m(raw)
+            if vis_m is not None:
+                c = p.ceiling_ft
+                cat_low = (vis_m < 800) or (c is not None and c < 200)
+                lifr = (vis_m < 1600) or (c is not None and c < 500)
+                ifr = (vis_m < 5000) or (c is not None and c < 1000)
         obs_rows.append(
             {
                 "station": st,
                 "obs_utc": ts,
                 "available_at_utc": ts + pd.Timedelta(minutes=15),
-                "vis_m": p.vis_m,
+                "vis_m": vis_m,
                 "ceiling_ft": p.ceiling_ft,
                 "temp_c": p.temp_c,
                 "dewpoint_c": p.dewpoint_c,
@@ -133,9 +168,9 @@ def main() -> None:
                 "has_fzfg": p.has_fzfg,
                 "has_br": p.has_br,
                 "has_fu": p.has_fu,
-                "cat_low": p.cat_low,
-                "lifr": p.lifr,
-                "ifr_or_worse": p.ifr_or_worse,
+                "cat_low": cat_low,
+                "lifr": lifr,
+                "ifr_or_worse": ifr,
             }
         )
     obs = pd.DataFrame(obs_rows)
@@ -238,12 +273,12 @@ def main() -> None:
     out = {
         "description": (
             "Strict 12-month (2025-12 to 2026-11) out-of-sample validation of frozen KZ nowcast model "
-            "(marginalized across all 19 KZ station_idx values) on 6 unseen metric-METAR foreign airports. "
-            "US airports (KSFO/KJFK) omitted because metar_parser.py is metric-only (no statute miles)."
+            "(marginalized across all 19 KZ station_idx values) on 8 unseen foreign airports across "
+            "4 regions (Central Asia, Europe, Middle East, North America)."
         ),
         "period_start": df["valid_utc"].min().isoformat(),
         "period_end": df["valid_utc"].max().isoformat(),
-        "excluded_us_airports": ["KSFO", "KJFK"],
+        "n_airports": len(FOREIGN_STATIONS),
         "overall_loso": _score(
             df["lifr"].to_numpy(dtype=np.int32),
             df["p_zero_shot"].to_numpy(),
