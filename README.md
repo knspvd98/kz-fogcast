@@ -1,4 +1,4 @@
-# kz-fogcast
+# Kazakhstan Airport Visibility & Low-Ceiling Forecast
 
 Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, `LIFR`, `IFR`) across 19 Kazakhstan airports. Combines operational `NOAA GFS 0.25°`, `ECMWF IFS ENS 0.25°` (51 ensemble members), and live `METAR/SPECI` reports.
 
@@ -16,7 +16,7 @@ Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, 
 
 ## Summary
 
-We trained calibrated LightGBM classifiers on 2021–2025 operational forecast archives and evaluated them across four setups:
+Calibrated LightGBM classifiers trained on 2021–2025 operational forecast archives, evaluated across four setups:
 
 1. **Kazakhstan holdout** (`2025-05` – `2026-12`, 19 airports, 1.66M rows) — beats climatology, persistence, and raw GFS rules across all three visibility categories.
 2. **Kazakhstan vs official TAFs** (December 2026, 19 airports, 31 days) — lower Brier score than a calibrated 3-state TAF oracle (`p = 0.0034`).
