@@ -8,6 +8,7 @@ Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, 
 [![CI](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml)
 [![Live Inference](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693575.svg)](https://doi.org/10.5281/zenodo.25693575)
 [![MIT](https://img.shields.io/badge/license-MIT-grey.svg)](LICENSE)
 
 *Research prototype. Not for operational flight dispatch.*
