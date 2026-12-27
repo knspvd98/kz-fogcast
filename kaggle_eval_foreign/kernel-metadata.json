@@ -1,0 +1,15 @@
+{
+  "id": "diasknspv/kz-foreign-1y-validation",
+  "title": "KZ Minima Foreign 1-Year Validation",
+  "code_file": "run_foreign_eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
