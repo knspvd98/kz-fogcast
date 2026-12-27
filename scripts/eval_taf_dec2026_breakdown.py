@@ -100,11 +100,11 @@ def main() -> None:
         preds[mode] = c_lifr
     df["p_model"] = np.where(ifs_available(df), preds["v2_nowcast_ifs"], preds["nowcast"]).astype(np.float64)
 
-    # Horizon breakdown
-    bins = [(1, 6, "01_06h"), (7, 12, "07_12h"), (13, 24, "13_24h"), (25, 48, "25_48h")]
+    # Half-open horizon bins (0, 6], (6, 12], (12, 24], (24, 48] so .75h rows are never dropped
+    bins = [(0, 6, "00_06h"), (6, 12, "06_12h"), (12, 24, "12_24h"), (24, 48, "24_48h")]
     by_horizon = {}
     for lo, hi, label in bins:
-        g = df[(df["horizon_from_issue_h"] >= lo) & (df["horizon_from_issue_h"] <= hi)]
+        g = df[(df["horizon_from_issue_h"] > lo) & (df["horizon_from_issue_h"] <= hi)]
         if not g.empty:
             by_horizon[label] = _score_group(g)
 
