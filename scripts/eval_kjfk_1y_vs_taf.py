@@ -41,14 +41,16 @@ KJFK_META = {"name": "New York JFK (US)", "lat": 40.6413, "lon": -73.7781, "elev
 
 
 def _parse_us_sm_vis_m(raw: str) -> int | None:
-    m = re.search(r"(?:^|\s)(P|M)?(?:(\d+)\s+)?(\d+)/(\d+)SM(?:\s|$)", raw)
+    """Parse US statute-mile visibility strictly in the main METAR body (before RMK/TEMPO/BECMG)."""
+    body = re.split(r"\s+(?:RMK|TEMPO|BECMG|NOSIG)\b", raw, maxsplit=1)[0]
+    m = re.search(r"(?:^|\s)(P|M)?(?:(\d+)\s+)?(\d+)/(\d+)SM(?:\s|$)", body)
     if m:
         prefix, whole, num, den = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
         miles = (int(whole) if whole else 0) + num / max(den, 1)
         if prefix == "M":
             miles = max(0.05, miles - 0.05)
         return min(10000, int(round(miles * 1609.344)))
-    m2 = re.search(r"(?:^|\s)(P)?(\d+)SM(?:\s|$)", raw)
+    m2 = re.search(r"(?:^|\s)(P)?(\d+)SM(?:\s|$)", body)
     if m2:
         miles = int(m2.group(2))
         if m2.group(1) == "P":

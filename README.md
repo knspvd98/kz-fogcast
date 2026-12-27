@@ -62,8 +62,10 @@ Full 12 months (`2025-12` – `2026-11`, 365 days, 34,926 forecast-hour rows). T
 | :--- | ---: | ---: | ---: | ---: |
 | KZ model (zero-shot) | 0.02160 | 0.08138 | **0.4495** | **0.9430** |
 | KZ model (LOSO prior-shift) | 0.02068 | **0.07783** | 0.4197 | 0.9366 |
-| US NWS TAF (LOSO 3-state) | **0.01977** | 0.09344 | 0.3153 | 0.6588 |
+| US NWS TAF (LOSO 3-state) | **0.01977** | 0.09344 | 0.3153 | 0.7273* |
 | US NWS TAF (`0.05 / 0.95`) | 0.02190 | 0.11478 | 0.3167 | 0.7180 |
+
+*\*Oracle/unshifted ROC-AUC shown to avoid cross-fold shift distortion (pooled LOSO ROC-AUC is 0.6588).*
 
 Brier difference vs LOSO-calibrated NWS TAF is not statistically significant (`Δ = −0.00091`, 95% CI `[−0.00411, +0.00231]`, `p = 0.5588`). On unique nowcast hours (`8,733` h, `0.75–5.75h`): Brier `0.01772` vs `0.01677` (`p = 0.5242`), LogLoss `0.06622` vs `0.07875`, PR-AUC `0.5499` vs `0.4312`. Source: [`kjfk_1y_vs_taf.json`](data/eval/kjfk_1y_vs_taf.json).
 
@@ -82,8 +84,8 @@ Exact 12-month window (`2025-12` – `2026-11`, 490,376 rows), zero retraining, 
 | `EDDF` Frankfurt | Europe | 3.0% | 0.9370 | 0.3465 | +13.6% | +22.5% |
 | `LIML` Milan Linate | Europe | 4.4% | 0.8848 | 0.2428 | +7.6% | +15.7% |
 | `EGLL` London Heathrow | Europe | 2.3% | 0.9061 | 0.2370 | −29.5% | +8.4% |
-| `KSFO` San Francisco | Marine | 0.49% | 0.7683 | 0.0121 | −236.8% | −1.5% |
-| `OMDB` Dubai | Desert | 0.26% | 0.9032 | 0.0664 | −61.9% | −2.5% |
+| `KSFO` San Francisco | North America | 0.49% | 0.7683 | 0.0121 | −236.8% | −1.5% |
+| `OMDB` Dubai | Middle East | 0.26% | 0.9032 | 0.0664 | −61.9% | −2.5% |
 
 </details>
 
