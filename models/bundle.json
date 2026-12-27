@@ -1,0 +1,10 @@
+{
+  "model_sha256": "abf52ff75b2b37b69e93572db4167fe6f79be2b848df9def9529be7c716095fe",
+  "dataset_sha256": "dd0fc9802c4aa4525adc0dbb6c40dfef46bf009419041834d4373bde5b588e7a",
+  "contract": {
+    "version": 2,
+    "issue_minutes": 315,
+    "obs_delay_minutes": 15,
+    "max_gfs_lead_h": 48
+  }
+}

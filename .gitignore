@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+data/raw/
+data/processed/
+data/kaggle_gfs_out/
+data/kaggle_ifs_out/
+models/*.pkl
+web/node_modules/
+web/dist/
+public/snapshots/dry_run/
+.logger/
+*.tmp

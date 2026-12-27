@@ -1,0 +1,4557 @@
+{
+  "holdout_start": "2025-05-01T05:15:00+00:00",
+  "holdout_end": "2026-12-26T11:15:00+00:00",
+  "model_sha256": "abf52ff75b2b37b69e93572db4167fe6f79be2b848df9def9529be7c716095fe",
+  "dataset_sha256": "dd0fc9802c4aa4525adc0dbb6c40dfef46bf009419041834d4373bde5b588e7a",
+  "ifs_rows": 1124013,
+  "baselines_by_category": {
+    "cat_low": {
+      "climatology": {
+        "n": 1661855,
+        "base_rate": 0.0164,
+        "brier": 0.01556,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.2957,
+        "pr_auc": 0.0797,
+        "roc_auc": 0.8365,
+        "ece": 0.0024,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1623627,
+            "pred_mean": 0.0126,
+            "obs_freq": 0.0142
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 30942,
+            "pred_mean": 0.1255,
+            "obs_freq": 0.0931
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 5890,
+            "pred_mean": 0.2329,
+            "obs_freq": 0.1752
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 1361,
+            "pred_mean": 0.3134,
+            "obs_freq": 0.2212
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 21,
+            "pred_mean": 0.5,
+            "obs_freq": 0.0
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 14,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "persistence": {
+        "n": 1661855,
+        "base_rate": 0.0164,
+        "brier": 0.02209,
+        "bss_vs_clim": -0.4198,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.0498,
+        "roc_auc": 0.5841,
+        "ece": 0.0144,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1642290,
+            "pred_mean": 0.0205,
+            "obs_freq": 0.0143
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1921,
+            "pred_mean": 0.1196,
+            "obs_freq": 0.0781
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 19,
+            "pred_mean": 0.2158,
+            "obs_freq": 0.0
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 12,
+            "pred_mean": 0.3333,
+            "obs_freq": 0.25
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 7,
+            "pred_mean": 0.5,
+            "obs_freq": 0.0
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 17606,
+            "pred_mean": 0.98,
+            "obs_freq": 0.2062
+          }
+        ]
+      },
+      "persistence_missing": 195914
+    },
+    "lifr": {
+      "climatology": {
+        "n": 1661855,
+        "base_rate": 0.0422,
+        "brier": 0.03682,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.2838,
+        "pr_auc": 0.1962,
+        "roc_auc": 0.8489,
+        "ece": 0.0037,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1422111,
+            "pred_mean": 0.0197,
+            "obs_freq": 0.0221
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 194862,
+            "pred_mean": 0.138,
+            "obs_freq": 0.137
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 26961,
+            "pred_mean": 0.2267,
+            "obs_freq": 0.2075
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 4231,
+            "pred_mean": 0.3493,
+            "obs_freq": 0.2947
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 5412,
+            "pred_mean": 0.4375,
+            "obs_freq": 0.3115
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 5133,
+            "pred_mean": 0.5348,
+            "obs_freq": 0.4142
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 3131,
+            "pred_mean": 0.6556,
+            "obs_freq": 0.474
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 14,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "persistence": {
+        "n": 1661855,
+        "base_rate": 0.0422,
+        "brier": 0.0514,
+        "bss_vs_clim": -0.3962,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.118,
+        "roc_auc": 0.6238,
+        "ece": 0.0306,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1591708,
+            "pred_mean": 0.0212,
+            "obs_freq": 0.0328
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 18803,
+            "pred_mean": 0.1328,
+            "obs_freq": 0.1325
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 2805,
+            "pred_mean": 0.2212,
+            "obs_freq": 0.2217
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 125,
+            "pred_mean": 0.3032,
+            "obs_freq": 0.12
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 28,
+            "pred_mean": 0.5,
+            "obs_freq": 0.1071
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 48386,
+            "pred_mean": 0.98,
+            "obs_freq": 0.3081
+          }
+        ]
+      },
+      "persistence_missing": 195914
+    },
+    "ifr_or_worse": {
+      "climatology": {
+        "n": 1661855,
+        "base_rate": 0.1007,
+        "brier": 0.07324,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.286,
+        "pr_auc": 0.3995,
+        "roc_auc": 0.8509,
+        "ece": 0.0053,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1082091,
+            "pred_mean": 0.0232,
+            "obs_freq": 0.0218
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 251389,
+            "pred_mean": 0.1456,
+            "obs_freq": 0.1543
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 183211,
+            "pred_mean": 0.2431,
+            "obs_freq": 0.2445
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 81280,
+            "pred_mean": 0.3414,
+            "obs_freq": 0.3358
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 27093,
+            "pred_mean": 0.4315,
+            "obs_freq": 0.3952
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 14627,
+            "pred_mean": 0.5417,
+            "obs_freq": 0.4418
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 3205,
+            "pred_mean": 0.6458,
+            "obs_freq": 0.5626
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 6227,
+            "pred_mean": 0.7593,
+            "obs_freq": 0.6857
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 8935,
+            "pred_mean": 0.8376,
+            "obs_freq": 0.7419
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 3797,
+            "pred_mean": 0.9233,
+            "obs_freq": 0.8101
+          }
+        ]
+      },
+      "persistence": {
+        "n": 1661855,
+        "base_rate": 0.1007,
+        "brier": 0.10258,
+        "bss_vs_clim": -0.4006,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.2486,
+        "roc_auc": 0.6704,
+        "ece": 0.0798,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 1467030,
+            "pred_mean": 0.0212,
+            "obs_freq": 0.0661
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 38357,
+            "pred_mean": 0.1435,
+            "obs_freq": 0.1562
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 24632,
+            "pred_mean": 0.2394,
+            "obs_freq": 0.2444
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 6614,
+            "pred_mean": 0.3335,
+            "obs_freq": 0.3078
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 502,
+            "pred_mean": 0.4223,
+            "obs_freq": 0.4124
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 270,
+            "pred_mean": 0.5,
+            "obs_freq": 0.2296
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 6,
+            "pred_mean": 0.6667,
+            "obs_freq": 0.5
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 6,
+            "pred_mean": 0.75,
+            "obs_freq": 0.0
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 124438,
+            "pred_mean": 0.98,
+            "obs_freq": 0.4506
+          }
+        ]
+      },
+      "persistence_missing": 195914
+    }
+  },
+  "max_horizon_h": 42.75,
+  "overall_lifr": {
+    "climatology": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.03682,
+      "bss_vs_clim": 0.0,
+      "bss_vs_persist": 0.2838,
+      "pr_auc": 0.1962,
+      "roc_auc": 0.8489,
+      "ece": 0.0037,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1422111,
+          "pred_mean": 0.0197,
+          "obs_freq": 0.0221
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 194862,
+          "pred_mean": 0.138,
+          "obs_freq": 0.137
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 26961,
+          "pred_mean": 0.2267,
+          "obs_freq": 0.2075
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 4231,
+          "pred_mean": 0.3493,
+          "obs_freq": 0.2947
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 5412,
+          "pred_mean": 0.4375,
+          "obs_freq": 0.3115
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 5133,
+          "pred_mean": 0.5348,
+          "obs_freq": 0.4142
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 3131,
+          "pred_mean": 0.6556,
+          "obs_freq": 0.474
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 14,
+          "pred_mean": 1.0,
+          "obs_freq": 0.0
+        }
+      ]
+    },
+    "persistence": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.0514,
+      "bss_vs_clim": -0.3962,
+      "bss_vs_persist": 0.0,
+      "pr_auc": 0.118,
+      "roc_auc": 0.6238,
+      "ece": 0.0306,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1591708,
+          "pred_mean": 0.0212,
+          "obs_freq": 0.0328
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 18803,
+          "pred_mean": 0.1328,
+          "obs_freq": 0.1325
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2805,
+          "pred_mean": 0.2212,
+          "obs_freq": 0.2217
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 125,
+          "pred_mean": 0.3032,
+          "obs_freq": 0.12
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 28,
+          "pred_mean": 0.5,
+          "obs_freq": 0.1071
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 48386,
+          "pred_mean": 0.98,
+          "obs_freq": 0.3081
+        }
+      ]
+    },
+    "raw_gfs_heuristic": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.06683,
+      "bss_vs_clim": -0.8151,
+      "bss_vs_persist": -0.3,
+      "pr_auc": 0.1051,
+      "roc_auc": 0.6517,
+      "ece": 0.0641,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1544827,
+          "pred_mean": 0.05,
+          "obs_freq": 0.029
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 117028,
+          "pred_mean": 0.85,
+          "obs_freq": 0.2165
+        }
+      ]
+    },
+    "pure_nwp_ml": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.03163,
+      "bss_vs_clim": 0.141,
+      "bss_vs_persist": 0.3848,
+      "pr_auc": 0.3706,
+      "roc_auc": 0.9276,
+      "ece": 0.0037,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1448753,
+          "pred_mean": 0.0105,
+          "obs_freq": 0.0119
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 116874,
+          "pred_mean": 0.141,
+          "obs_freq": 0.1535
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 44055,
+          "pred_mean": 0.2432,
+          "obs_freq": 0.2664
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 26418,
+          "pred_mean": 0.3424,
+          "obs_freq": 0.379
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 11499,
+          "pred_mean": 0.4503,
+          "obs_freq": 0.4474
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 7966,
+          "pred_mean": 0.5504,
+          "obs_freq": 0.5195
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 3764,
+          "pred_mean": 0.6517,
+          "obs_freq": 0.6004
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 1554,
+          "pred_mean": 0.7366,
+          "obs_freq": 0.6712
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 932,
+          "pred_mean": 0.8407,
+          "obs_freq": 0.7082
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 40,
+          "pred_mean": 0.9567,
+          "obs_freq": 0.875
+        }
+      ]
+    },
+    "nowcast_ml": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.03031,
+      "bss_vs_clim": 0.1767,
+      "bss_vs_persist": 0.4103,
+      "pr_auc": 0.4202,
+      "roc_auc": 0.9357,
+      "ece": 0.0033,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1464460,
+          "pred_mean": 0.0102,
+          "obs_freq": 0.0113
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 95408,
+          "pred_mean": 0.1392,
+          "obs_freq": 0.1576
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 45579,
+          "pred_mean": 0.2478,
+          "obs_freq": 0.2651
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 27929,
+          "pred_mean": 0.3544,
+          "obs_freq": 0.3764
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 10742,
+          "pred_mean": 0.4523,
+          "obs_freq": 0.4544
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 6048,
+          "pred_mean": 0.5538,
+          "obs_freq": 0.5415
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 6236,
+          "pred_mean": 0.6401,
+          "obs_freq": 0.6001
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 2952,
+          "pred_mean": 0.7361,
+          "obs_freq": 0.7256
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 1526,
+          "pred_mean": 0.8432,
+          "obs_freq": 0.7372
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 975,
+          "pred_mean": 0.9355,
+          "obs_freq": 0.8615
+        }
+      ]
+    },
+    "v2_nowcast_ifs": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.02919,
+      "bss_vs_clim": 0.2071,
+      "bss_vs_persist": 0.4321,
+      "pr_auc": 0.4542,
+      "roc_auc": 0.9421,
+      "ece": 0.0022,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1474541,
+          "pred_mean": 0.0098,
+          "obs_freq": 0.0108
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 82970,
+          "pred_mean": 0.1458,
+          "obs_freq": 0.1537
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 39212,
+          "pred_mean": 0.2539,
+          "obs_freq": 0.2594
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 28741,
+          "pred_mean": 0.354,
+          "obs_freq": 0.3635
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 14459,
+          "pred_mean": 0.4574,
+          "obs_freq": 0.4758
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 8970,
+          "pred_mean": 0.5461,
+          "obs_freq": 0.5606
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 5007,
+          "pred_mean": 0.6402,
+          "obs_freq": 0.6255
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 3421,
+          "pred_mean": 0.7496,
+          "obs_freq": 0.6834
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 3475,
+          "pred_mean": 0.8428,
+          "obs_freq": 0.7519
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 1059,
+          "pred_mean": 0.9428,
+          "obs_freq": 0.848
+        }
+      ]
+    },
+    "v2_routed": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.02912,
+      "bss_vs_clim": 0.2092,
+      "bss_vs_persist": 0.4336,
+      "pr_auc": 0.457,
+      "roc_auc": 0.9425,
+      "ece": 0.0018,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1470851,
+          "pred_mean": 0.0097,
+          "obs_freq": 0.0105
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 81304,
+          "pred_mean": 0.143,
+          "obs_freq": 0.1475
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 42464,
+          "pred_mean": 0.2485,
+          "obs_freq": 0.2517
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 30987,
+          "pred_mean": 0.3531,
+          "obs_freq": 0.3633
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 13542,
+          "pred_mean": 0.4573,
+          "obs_freq": 0.4745
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 8623,
+          "pred_mean": 0.5477,
+          "obs_freq": 0.5558
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 5926,
+          "pred_mean": 0.6365,
+          "obs_freq": 0.6146
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 3791,
+          "pred_mean": 0.7457,
+          "obs_freq": 0.685
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 3241,
+          "pred_mean": 0.8441,
+          "obs_freq": 0.76
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 1126,
+          "pred_mean": 0.9409,
+          "obs_freq": 0.8393
+        }
+      ]
+    }
+  },
+  "flagship_by_category": {
+    "cat_low": {
+      "n": 1661855,
+      "base_rate": 0.0164,
+      "brier": 0.01341,
+      "bss_vs_clim": 0.1383,
+      "bss_vs_persist": 0.3931,
+      "pr_auc": 0.2847,
+      "roc_auc": 0.9498,
+      "ece": 0.0019,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1596981,
+          "pred_mean": 0.0065,
+          "obs_freq": 0.0076
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 36302,
+          "pred_mean": 0.139,
+          "obs_freq": 0.1585
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 17522,
+          "pred_mean": 0.2436,
+          "obs_freq": 0.2571
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 6540,
+          "pred_mean": 0.3272,
+          "obs_freq": 0.3509
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 2688,
+          "pred_mean": 0.4331,
+          "obs_freq": 0.4847
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 1075,
+          "pred_mean": 0.5429,
+          "obs_freq": 0.6158
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 732,
+          "pred_mean": 0.6787,
+          "obs_freq": 0.7036
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 5,
+          "pred_mean": 0.7444,
+          "obs_freq": 0.6
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 3,
+          "pred_mean": 0.8424,
+          "obs_freq": 0.3333
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 7,
+          "pred_mean": 0.9896,
+          "obs_freq": 1.0
+        }
+      ]
+    },
+    "lifr": {
+      "n": 1661855,
+      "base_rate": 0.0422,
+      "brier": 0.02912,
+      "bss_vs_clim": 0.2092,
+      "bss_vs_persist": 0.4336,
+      "pr_auc": 0.457,
+      "roc_auc": 0.9425,
+      "ece": 0.0018,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1470851,
+          "pred_mean": 0.0097,
+          "obs_freq": 0.0105
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 81304,
+          "pred_mean": 0.143,
+          "obs_freq": 0.1475
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 42464,
+          "pred_mean": 0.2485,
+          "obs_freq": 0.2517
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 30987,
+          "pred_mean": 0.3531,
+          "obs_freq": 0.3633
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 13542,
+          "pred_mean": 0.4573,
+          "obs_freq": 0.4745
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 8623,
+          "pred_mean": 0.5477,
+          "obs_freq": 0.5558
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 5926,
+          "pred_mean": 0.6365,
+          "obs_freq": 0.6146
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 3791,
+          "pred_mean": 0.7457,
+          "obs_freq": 0.685
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 3241,
+          "pred_mean": 0.8441,
+          "obs_freq": 0.76
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 1126,
+          "pred_mean": 0.9409,
+          "obs_freq": 0.8393
+        }
+      ]
+    },
+    "ifr_or_worse": {
+      "n": 1661855,
+      "base_rate": 0.1007,
+      "brier": 0.05277,
+      "bss_vs_clim": 0.2794,
+      "bss_vs_persist": 0.4855,
+      "pr_auc": 0.6599,
+      "roc_auc": 0.9376,
+      "ece": 0.0012,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 1280306,
+          "pred_mean": 0.0144,
+          "obs_freq": 0.0145
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 108752,
+          "pred_mean": 0.1481,
+          "obs_freq": 0.1498
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 56287,
+          "pred_mean": 0.2428,
+          "obs_freq": 0.2409
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 60199,
+          "pred_mean": 0.3513,
+          "obs_freq": 0.3434
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 41102,
+          "pred_mean": 0.4506,
+          "obs_freq": 0.4501
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 35154,
+          "pred_mean": 0.5493,
+          "obs_freq": 0.5403
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 26574,
+          "pred_mean": 0.6525,
+          "obs_freq": 0.6442
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 23290,
+          "pred_mean": 0.7553,
+          "obs_freq": 0.7404
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 18134,
+          "pred_mean": 0.8398,
+          "obs_freq": 0.8368
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 12057,
+          "pred_mean": 0.9443,
+          "obs_freq": 0.9396
+        }
+      ]
+    }
+  },
+  "by_horizon": {
+    "1_6h": {
+      "nowcast_ml": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.02524,
+        "bss_vs_clim": 0.3125,
+        "bss_vs_persist": 0.2713,
+        "pr_auc": 0.5735,
+        "roc_auc": 0.9563,
+        "ece": 0.0025,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 209605,
+            "pred_mean": 0.0085,
+            "obs_freq": 0.0094
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 9366,
+            "pred_mean": 0.1439,
+            "obs_freq": 0.1573
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 3589,
+            "pred_mean": 0.2547,
+            "obs_freq": 0.2845
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 3464,
+            "pred_mean": 0.3635,
+            "obs_freq": 0.3698
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1293,
+            "pred_mean": 0.4824,
+            "obs_freq": 0.4648
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1246,
+            "pred_mean": 0.5558,
+            "obs_freq": 0.5586
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 915,
+            "pred_mean": 0.6749,
+            "obs_freq": 0.6525
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 1235,
+            "pred_mean": 0.7426,
+            "obs_freq": 0.7765
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 523,
+            "pred_mean": 0.8243,
+            "obs_freq": 0.8126
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 831,
+            "pred_mean": 0.9374,
+            "obs_freq": 0.8953
+          }
+        ]
+      },
+      "pure_nwp_ml": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.03116,
+        "bss_vs_clim": 0.151,
+        "bss_vs_persist": 0.1002,
+        "pr_auc": 0.3769,
+        "roc_auc": 0.9306,
+        "ece": 0.0031,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 202657,
+            "pred_mean": 0.0105,
+            "obs_freq": 0.0115
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 14752,
+            "pred_mean": 0.1333,
+            "obs_freq": 0.1483
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 7591,
+            "pred_mean": 0.2452,
+            "obs_freq": 0.2616
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 2710,
+            "pred_mean": 0.3464,
+            "obs_freq": 0.3779
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2348,
+            "pred_mean": 0.4566,
+            "obs_freq": 0.4536
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 854,
+            "pred_mean": 0.5432,
+            "obs_freq": 0.5386
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 847,
+            "pred_mean": 0.6582,
+            "obs_freq": 0.5915
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 192,
+            "pred_mean": 0.7577,
+            "obs_freq": 0.6979
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 113,
+            "pred_mean": 0.8361,
+            "obs_freq": 0.708
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 3,
+            "pred_mean": 0.9999,
+            "obs_freq": 1.0
+          }
+        ]
+      },
+      "persistence": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.03463,
+        "bss_vs_clim": 0.0565,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.3245,
+        "roc_auc": 0.7463,
+        "ece": 0.013,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 221640,
+            "pred_mean": 0.0211,
+            "obs_freq": 0.0226
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 2679,
+            "pred_mean": 0.1368,
+            "obs_freq": 0.1355
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 673,
+            "pred_mean": 0.2214,
+            "obs_freq": 0.2199
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 7075,
+            "pred_mean": 0.98,
+            "obs_freq": 0.6003
+          }
+        ]
+      },
+      "v2_nowcast_ifs": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.02437,
+        "bss_vs_clim": 0.3359,
+        "bss_vs_persist": 0.2962,
+        "pr_auc": 0.593,
+        "roc_auc": 0.961,
+        "ece": 0.0018,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 210961,
+            "pred_mean": 0.0086,
+            "obs_freq": 0.0092
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 5504,
+            "pred_mean": 0.1533,
+            "obs_freq": 0.137
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 5000,
+            "pred_mean": 0.2366,
+            "obs_freq": 0.2376
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 2842,
+            "pred_mean": 0.3642,
+            "obs_freq": 0.3561
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2559,
+            "pred_mean": 0.4683,
+            "obs_freq": 0.4564
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1111,
+            "pred_mean": 0.5493,
+            "obs_freq": 0.541
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 743,
+            "pred_mean": 0.6469,
+            "obs_freq": 0.6299
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 1133,
+            "pred_mean": 0.7231,
+            "obs_freq": 0.6964
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1545,
+            "pred_mean": 0.847,
+            "obs_freq": 0.8104
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 669,
+            "pred_mean": 0.9576,
+            "obs_freq": 0.9058
+          }
+        ]
+      },
+      "climatology": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.03671,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": -0.0598,
+        "pr_auc": 0.1966,
+        "roc_auc": 0.8493,
+        "ece": 0.0037,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 198650,
+            "pred_mean": 0.0196,
+            "obs_freq": 0.022
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 27178,
+            "pred_mean": 0.1381,
+            "obs_freq": 0.1369
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 3742,
+            "pred_mean": 0.2265,
+            "obs_freq": 0.2087
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 588,
+            "pred_mean": 0.3486,
+            "obs_freq": 0.2959
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 750,
+            "pred_mean": 0.4384,
+            "obs_freq": 0.3147
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 724,
+            "pred_mean": 0.5349,
+            "obs_freq": 0.413
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 433,
+            "pred_mean": 0.6559,
+            "obs_freq": 0.4734
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 2,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "raw_gfs_heuristic": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.06775,
+        "bss_vs_clim": -0.8458,
+        "bss_vs_persist": -0.9562,
+        "pr_auc": 0.1091,
+        "roc_auc": 0.6604,
+        "ece": 0.0668,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 214980,
+            "pred_mean": 0.05,
+            "obs_freq": 0.0282
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 17087,
+            "pred_mean": 0.85,
+            "obs_freq": 0.2179
+          }
+        ]
+      },
+      "v2_routed": {
+        "n": 232067,
+        "base_rate": 0.0421,
+        "brier": 0.02437,
+        "bss_vs_clim": 0.3359,
+        "bss_vs_persist": 0.2962,
+        "pr_auc": 0.593,
+        "roc_auc": 0.961,
+        "ece": 0.0018,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 210961,
+            "pred_mean": 0.0086,
+            "obs_freq": 0.0092
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 5504,
+            "pred_mean": 0.1533,
+            "obs_freq": 0.137
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 5000,
+            "pred_mean": 0.2366,
+            "obs_freq": 0.2376
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 2842,
+            "pred_mean": 0.3642,
+            "obs_freq": 0.3561
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2559,
+            "pred_mean": 0.4683,
+            "obs_freq": 0.4564
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1111,
+            "pred_mean": 0.5493,
+            "obs_freq": 0.541
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 743,
+            "pred_mean": 0.6469,
+            "obs_freq": 0.6299
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 1133,
+            "pred_mean": 0.7231,
+            "obs_freq": 0.6964
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1545,
+            "pred_mean": 0.847,
+            "obs_freq": 0.8104
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 669,
+            "pred_mean": 0.9576,
+            "obs_freq": 0.9058
+          }
+        ]
+      }
+    },
+    "7_12h": {
+      "nowcast_ml": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.02976,
+        "bss_vs_clim": 0.1908,
+        "bss_vs_persist": 0.3738,
+        "pr_auc": 0.4217,
+        "roc_auc": 0.9401,
+        "ece": 0.0034,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 206874,
+            "pred_mean": 0.0103,
+            "obs_freq": 0.0116
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 11396,
+            "pred_mean": 0.146,
+            "obs_freq": 0.1662
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 6418,
+            "pred_mean": 0.2639,
+            "obs_freq": 0.2909
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 2230,
+            "pred_mean": 0.368,
+            "obs_freq": 0.3771
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2102,
+            "pred_mean": 0.4428,
+            "obs_freq": 0.4448
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 898,
+            "pred_mean": 0.5539,
+            "obs_freq": 0.5334
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1276,
+            "pred_mean": 0.6424,
+            "obs_freq": 0.6254
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 584,
+            "pred_mean": 0.7279,
+            "obs_freq": 0.6952
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 240,
+            "pred_mean": 0.8621,
+            "obs_freq": 0.7292
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 9,
+            "pred_mean": 0.9578,
+            "obs_freq": 0.6667
+          }
+        ]
+      },
+      "pure_nwp_ml": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.03139,
+        "bss_vs_clim": 0.1466,
+        "bss_vs_persist": 0.3396,
+        "pr_auc": 0.3718,
+        "roc_auc": 0.9302,
+        "ece": 0.0044,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 203584,
+            "pred_mean": 0.0107,
+            "obs_freq": 0.012
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 13598,
+            "pred_mean": 0.1356,
+            "obs_freq": 0.1522
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 7435,
+            "pred_mean": 0.236,
+            "obs_freq": 0.2658
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 3237,
+            "pred_mean": 0.3314,
+            "obs_freq": 0.3667
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1529,
+            "pred_mean": 0.4613,
+            "obs_freq": 0.4192
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1221,
+            "pred_mean": 0.5123,
+            "obs_freq": 0.5029
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1100,
+            "pred_mean": 0.6545,
+            "obs_freq": 0.58
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 219,
+            "pred_mean": 0.7465,
+            "obs_freq": 0.6895
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 94,
+            "pred_mean": 0.8234,
+            "obs_freq": 0.7128
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 10,
+            "pred_mean": 0.97,
+            "obs_freq": 0.8
+          }
+        ]
+      },
+      "persistence": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.04753,
+        "bss_vs_clim": -0.2922,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.1546,
+        "roc_auc": 0.6574,
+        "ece": 0.0255,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 221033,
+            "pred_mean": 0.0218,
+            "obs_freq": 0.0305
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 3919,
+            "pred_mean": 0.1334,
+            "obs_freq": 0.1319
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 551,
+            "pred_mean": 0.2229,
+            "obs_freq": 0.2414
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 6524,
+            "pred_mean": 0.98,
+            "obs_freq": 0.3697
+          }
+        ]
+      },
+      "v2_nowcast_ifs": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.02808,
+        "bss_vs_clim": 0.2366,
+        "bss_vs_persist": 0.4092,
+        "pr_auc": 0.4733,
+        "roc_auc": 0.9489,
+        "ece": 0.0015,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 206611,
+            "pred_mean": 0.0088,
+            "obs_freq": 0.0097
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 9715,
+            "pred_mean": 0.1427,
+            "obs_freq": 0.1479
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 4624,
+            "pred_mean": 0.2441,
+            "obs_freq": 0.2383
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 4163,
+            "pred_mean": 0.3429,
+            "obs_freq": 0.3423
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2946,
+            "pred_mean": 0.4497,
+            "obs_freq": 0.4538
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1379,
+            "pred_mean": 0.5475,
+            "obs_freq": 0.541
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1059,
+            "pred_mean": 0.617,
+            "obs_freq": 0.6091
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 910,
+            "pred_mean": 0.7261,
+            "obs_freq": 0.6945
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 574,
+            "pred_mean": 0.831,
+            "obs_freq": 0.7683
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 46,
+            "pred_mean": 0.9599,
+            "obs_freq": 0.7174
+          }
+        ]
+      },
+      "climatology": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.03678,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.2262,
+        "pr_auc": 0.1966,
+        "roc_auc": 0.8492,
+        "ece": 0.0037,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 198566,
+            "pred_mean": 0.0196,
+            "obs_freq": 0.022
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 27213,
+            "pred_mean": 0.1381,
+            "obs_freq": 0.1368
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 3745,
+            "pred_mean": 0.2265,
+            "obs_freq": 0.2085
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 589,
+            "pred_mean": 0.3487,
+            "obs_freq": 0.2954
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 752,
+            "pred_mean": 0.4383,
+            "obs_freq": 0.3138
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 725,
+            "pred_mean": 0.5349,
+            "obs_freq": 0.4138
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 435,
+            "pred_mean": 0.6558,
+            "obs_freq": 0.4736
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 2,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "raw_gfs_heuristic": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.06706,
+        "bss_vs_clim": -0.823,
+        "bss_vs_persist": -0.4107,
+        "pr_auc": 0.1081,
+        "roc_auc": 0.657,
+        "ece": 0.0653,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 215356,
+            "pred_mean": 0.05,
+            "obs_freq": 0.0285
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 16671,
+            "pred_mean": 0.85,
+            "obs_freq": 0.2189
+          }
+        ]
+      },
+      "v2_routed": {
+        "n": 232027,
+        "base_rate": 0.0422,
+        "brier": 0.02808,
+        "bss_vs_clim": 0.2366,
+        "bss_vs_persist": 0.4092,
+        "pr_auc": 0.4733,
+        "roc_auc": 0.9489,
+        "ece": 0.0015,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 206611,
+            "pred_mean": 0.0088,
+            "obs_freq": 0.0097
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 9715,
+            "pred_mean": 0.1427,
+            "obs_freq": 0.1479
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 4624,
+            "pred_mean": 0.2441,
+            "obs_freq": 0.2383
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 4163,
+            "pred_mean": 0.3429,
+            "obs_freq": 0.3423
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2946,
+            "pred_mean": 0.4497,
+            "obs_freq": 0.4538
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1379,
+            "pred_mean": 0.5475,
+            "obs_freq": 0.541
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1059,
+            "pred_mean": 0.617,
+            "obs_freq": 0.6091
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 910,
+            "pred_mean": 0.7261,
+            "obs_freq": 0.6945
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 574,
+            "pred_mean": 0.831,
+            "obs_freq": 0.7683
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 46,
+            "pred_mean": 0.9599,
+            "obs_freq": 0.7174
+          }
+        ]
+      }
+    },
+    "13_24h": {
+      "nowcast_ml": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.03087,
+        "bss_vs_clim": 0.1622,
+        "bss_vs_persist": 0.4118,
+        "pr_auc": 0.389,
+        "roc_auc": 0.9345,
+        "ece": 0.0034,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 405706,
+            "pred_mean": 0.0098,
+            "obs_freq": 0.0107
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 29051,
+            "pred_mean": 0.1323,
+            "obs_freq": 0.155
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 12760,
+            "pred_mean": 0.2437,
+            "obs_freq": 0.26
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 7866,
+            "pred_mean": 0.3557,
+            "obs_freq": 0.3673
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 3994,
+            "pred_mean": 0.4412,
+            "obs_freq": 0.4577
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1925,
+            "pred_mean": 0.5513,
+            "obs_freq": 0.5418
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 2099,
+            "pred_mean": 0.6334,
+            "obs_freq": 0.5946
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 112,
+            "pred_mean": 0.72,
+            "obs_freq": 0.6696
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 482,
+            "pred_mean": 0.8356,
+            "obs_freq": 0.7095
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 19,
+            "pred_mean": 0.9774,
+            "obs_freq": 0.5789
+          }
+        ]
+      },
+      "pure_nwp_ml": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.03158,
+        "bss_vs_clim": 0.1429,
+        "bss_vs_persist": 0.3982,
+        "pr_auc": 0.3684,
+        "roc_auc": 0.9284,
+        "ece": 0.0039,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 404604,
+            "pred_mean": 0.0104,
+            "obs_freq": 0.0118
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 32693,
+            "pred_mean": 0.1411,
+            "obs_freq": 0.1547
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 11604,
+            "pred_mean": 0.2392,
+            "obs_freq": 0.2633
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 8389,
+            "pred_mean": 0.3504,
+            "obs_freq": 0.3803
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 3027,
+            "pred_mean": 0.4719,
+            "obs_freq": 0.4612
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 2289,
+            "pred_mean": 0.5763,
+            "obs_freq": 0.5282
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 843,
+            "pred_mean": 0.6687,
+            "obs_freq": 0.6168
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 379,
+            "pred_mean": 0.7502,
+            "obs_freq": 0.7098
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 175,
+            "pred_mean": 0.8769,
+            "obs_freq": 0.7314
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 11,
+            "pred_mean": 0.9654,
+            "obs_freq": 0.9091
+          }
+        ]
+      },
+      "persistence": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.05248,
+        "bss_vs_clim": -0.4243,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.1056,
+        "roc_auc": 0.6072,
+        "ece": 0.0329,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 446893,
+            "pred_mean": 0.0208,
+            "obs_freq": 0.0338
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 3141,
+            "pred_mean": 0.1279,
+            "obs_freq": 0.1315
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 207,
+            "pred_mean": 0.2148,
+            "obs_freq": 0.1836
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 83,
+            "pred_mean": 0.3032,
+            "obs_freq": 0.1205
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 19,
+            "pred_mean": 0.5,
+            "obs_freq": 0.1053
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 13671,
+            "pred_mean": 0.98,
+            "obs_freq": 0.2946
+          }
+        ]
+      },
+      "v2_nowcast_ifs": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.02922,
+        "bss_vs_clim": 0.2069,
+        "bss_vs_persist": 0.4432,
+        "pr_auc": 0.4418,
+        "roc_auc": 0.9436,
+        "ece": 0.0022,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 412539,
+            "pred_mean": 0.0099,
+            "obs_freq": 0.0106
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 20258,
+            "pred_mean": 0.1385,
+            "obs_freq": 0.152
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 11324,
+            "pred_mean": 0.2539,
+            "obs_freq": 0.2525
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 10534,
+            "pred_mean": 0.3582,
+            "obs_freq": 0.368
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2807,
+            "pred_mean": 0.4534,
+            "obs_freq": 0.4952
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 2769,
+            "pred_mean": 0.5448,
+            "obs_freq": 0.5681
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 2375,
+            "pred_mean": 0.638,
+            "obs_freq": 0.6303
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 899,
+            "pred_mean": 0.7916,
+            "obs_freq": 0.6763
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 187,
+            "pred_mean": 0.8299,
+            "obs_freq": 0.738
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 322,
+            "pred_mean": 0.9109,
+            "obs_freq": 0.7484
+          }
+        ]
+      },
+      "climatology": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.03684,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.2979,
+        "pr_auc": 0.1964,
+        "roc_auc": 0.849,
+        "ece": 0.0038,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 396959,
+            "pred_mean": 0.0197,
+            "obs_freq": 0.0221
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 54525,
+            "pred_mean": 0.1381,
+            "obs_freq": 0.1369
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 7514,
+            "pred_mean": 0.2266,
+            "obs_freq": 0.2079
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 1186,
+            "pred_mean": 0.3489,
+            "obs_freq": 0.2934
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1506,
+            "pred_mean": 0.4383,
+            "obs_freq": 0.3134
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1450,
+            "pred_mean": 0.5349,
+            "obs_freq": 0.4138
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 870,
+            "pred_mean": 0.6558,
+            "obs_freq": 0.4736
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 4,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "raw_gfs_heuristic": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.06667,
+        "bss_vs_clim": -0.8095,
+        "bss_vs_persist": -0.2704,
+        "pr_auc": 0.1053,
+        "roc_auc": 0.6514,
+        "ece": 0.0638,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 431483,
+            "pred_mean": 0.05,
+            "obs_freq": 0.0291
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 32531,
+            "pred_mean": 0.85,
+            "obs_freq": 0.2172
+          }
+        ]
+      },
+      "v2_routed": {
+        "n": 464014,
+        "base_rate": 0.0423,
+        "brier": 0.02917,
+        "bss_vs_clim": 0.2083,
+        "bss_vs_persist": 0.4442,
+        "pr_auc": 0.4444,
+        "roc_auc": 0.9438,
+        "ece": 0.0021,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 411727,
+            "pred_mean": 0.0097,
+            "obs_freq": 0.0103
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 20681,
+            "pred_mean": 0.1378,
+            "obs_freq": 0.1488
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 11455,
+            "pred_mean": 0.2528,
+            "obs_freq": 0.2487
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 10428,
+            "pred_mean": 0.358,
+            "obs_freq": 0.3649
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 3031,
+            "pred_mean": 0.4517,
+            "obs_freq": 0.4922
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 2817,
+            "pred_mean": 0.5452,
+            "obs_freq": 0.5648
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 2464,
+            "pred_mean": 0.6377,
+            "obs_freq": 0.6303
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 894,
+            "pred_mean": 0.7905,
+            "obs_freq": 0.6779
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 198,
+            "pred_mean": 0.8303,
+            "obs_freq": 0.7475
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 319,
+            "pred_mean": 0.911,
+            "obs_freq": 0.7461
+          }
+        ]
+      }
+    },
+    "25_43h": {
+      "nowcast_ml": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.03174,
+        "bss_vs_clim": 0.1385,
+        "bss_vs_persist": 0.4456,
+        "pr_auc": 0.3641,
+        "roc_auc": 0.9275,
+        "ece": 0.0037,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 642275,
+            "pred_mean": 0.0109,
+            "obs_freq": 0.0122
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 45595,
+            "pred_mean": 0.141,
+            "obs_freq": 0.1571
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 22812,
+            "pred_mean": 0.2444,
+            "obs_freq": 0.2577
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 14369,
+            "pred_mean": 0.3493,
+            "obs_freq": 0.3828
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 3353,
+            "pred_mean": 0.4598,
+            "obs_freq": 0.4524
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 1979,
+            "pred_mean": 0.555,
+            "obs_freq": 0.5341
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1946,
+            "pred_mean": 0.6294,
+            "obs_freq": 0.5647
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 1021,
+            "pred_mean": 0.7348,
+            "obs_freq": 0.6876
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 281,
+            "pred_mean": 0.8752,
+            "obs_freq": 0.6512
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 116,
+            "pred_mean": 0.9127,
+            "obs_freq": 0.681
+          }
+        ]
+      },
+      "pure_nwp_ml": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.03187,
+        "bss_vs_clim": 0.135,
+        "bss_vs_persist": 0.4433,
+        "pr_auc": 0.359,
+        "roc_auc": 0.9254,
+        "ece": 0.0038,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 637908,
+            "pred_mean": 0.0105,
+            "obs_freq": 0.012
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 55831,
+            "pred_mean": 0.1444,
+            "obs_freq": 0.1544
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 17425,
+            "pred_mean": 0.2481,
+            "obs_freq": 0.2709
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 12082,
+            "pred_mean": 0.3389,
+            "obs_freq": 0.3817
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 4595,
+            "pred_mean": 0.4292,
+            "obs_freq": 0.4446
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 3602,
+            "pred_mean": 0.5486,
+            "obs_freq": 0.515
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 974,
+            "pred_mean": 0.6281,
+            "obs_freq": 0.617
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 764,
+            "pred_mean": 0.7218,
+            "obs_freq": 0.6401
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 550,
+            "pred_mean": 0.8331,
+            "obs_freq": 0.7
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 16,
+            "pred_mean": 0.9343,
+            "obs_freq": 0.875
+          }
+        ]
+      },
+      "persistence": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.05726,
+        "bss_vs_clim": -0.5538,
+        "bss_vs_persist": 0.0,
+        "pr_auc": 0.0772,
+        "roc_auc": 0.5849,
+        "ece": 0.0365,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 702142,
+            "pred_mean": 0.0214,
+            "obs_freq": 0.036
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 9064,
+            "pred_mean": 0.133,
+            "obs_freq": 0.1322
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 1374,
+            "pred_mean": 0.2214,
+            "obs_freq": 0.2205
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 42,
+            "pred_mean": 0.3032,
+            "obs_freq": 0.119
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 9,
+            "pred_mean": 0.5,
+            "obs_freq": 0.1111
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 21116,
+            "pred_mean": 0.98,
+            "obs_freq": 0.1998
+          }
+        ]
+      },
+      "v2_nowcast_ifs": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.03105,
+        "bss_vs_clim": 0.1574,
+        "bss_vs_persist": 0.4577,
+        "pr_auc": 0.3866,
+        "roc_auc": 0.9317,
+        "ece": 0.0032,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 644430,
+            "pred_mean": 0.0104,
+            "obs_freq": 0.0119
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 47493,
+            "pred_mean": 0.1487,
+            "obs_freq": 0.1576
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 18264,
+            "pred_mean": 0.2611,
+            "obs_freq": 0.2749
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 11202,
+            "pred_mean": 0.3516,
+            "obs_freq": 0.369
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 6147,
+            "pred_mean": 0.4584,
+            "obs_freq": 0.4856
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 3711,
+            "pred_mean": 0.5455,
+            "obs_freq": 0.5683
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 830,
+            "pred_mean": 0.67,
+            "obs_freq": 0.6289
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 479,
+            "pred_mean": 0.7781,
+            "obs_freq": 0.6451
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1169,
+            "pred_mean": 0.8451,
+            "obs_freq": 0.6689
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 22,
+            "pred_mean": 0.9249,
+            "obs_freq": 0.8182
+          }
+        ]
+      },
+      "climatology": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.03685,
+        "bss_vs_clim": 0.0,
+        "bss_vs_persist": 0.3564,
+        "pr_auc": 0.1959,
+        "roc_auc": 0.8487,
+        "ece": 0.0037,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 627936,
+            "pred_mean": 0.0197,
+            "obs_freq": 0.0221
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 85946,
+            "pred_mean": 0.1379,
+            "obs_freq": 0.1371
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 11960,
+            "pred_mean": 0.2269,
+            "obs_freq": 0.2065
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 1868,
+            "pred_mean": 0.35,
+            "obs_freq": 0.295
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2404,
+            "pred_mean": 0.4365,
+            "obs_freq": 0.3087
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 2234,
+            "pred_mean": 0.5347,
+            "obs_freq": 0.415
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1393,
+            "pred_mean": 0.6553,
+            "obs_freq": 0.4745
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 6,
+            "pred_mean": 1.0,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "raw_gfs_heuristic": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.06656,
+        "bss_vs_clim": -0.8065,
+        "bss_vs_persist": -0.1626,
+        "pr_auc": 0.1029,
+        "roc_auc": 0.6474,
+        "ece": 0.0631,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 683008,
+            "pred_mean": 0.05,
+            "obs_freq": 0.0295
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 50739,
+            "pred_mean": 0.85,
+            "obs_freq": 0.2148
+          }
+        ]
+      },
+      "v2_routed": {
+        "n": 733747,
+        "base_rate": 0.0423,
+        "brier": 0.03091,
+        "bss_vs_clim": 0.1611,
+        "bss_vs_persist": 0.4601,
+        "pr_auc": 0.3934,
+        "roc_auc": 0.9325,
+        "ece": 0.0024,
+        "reliability_curve": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 641552,
+            "pred_mean": 0.0103,
+            "obs_freq": 0.0112
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 45404,
+            "pred_mean": 0.1441,
+            "obs_freq": 0.148
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.30000000000000004,
+            "count": 21385,
+            "pred_mean": 0.2498,
+            "obs_freq": 0.2594
+          },
+          {
+            "bin_lo": 0.30000000000000004,
+            "bin_hi": 0.4,
+            "count": 13554,
+            "pred_mean": 0.3502,
+            "obs_freq": 0.3701
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 5006,
+            "pred_mean": 0.4594,
+            "obs_freq": 0.4852
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6000000000000001,
+            "count": 3316,
+            "pred_mean": 0.5493,
+            "obs_freq": 0.5594
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.7000000000000001,
+            "count": 1660,
+            "pred_mean": 0.6425,
+            "obs_freq": 0.588
+          },
+          {
+            "bin_lo": 0.7000000000000001,
+            "bin_hi": 0.8,
+            "count": 854,
+            "pred_mean": 0.7498,
+            "obs_freq": 0.6674
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 924,
+            "pred_mean": 0.8505,
+            "obs_freq": 0.6732
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 92,
+            "pred_mean": 0.9145,
+            "obs_freq": 0.7391
+          }
+        ]
+      }
+    }
+  },
+  "by_airport": {
+    "UAAA": {
+      "n": 103692,
+      "base_rate": 0.0815,
+      "brier": 0.04969,
+      "bss_vs_clim": 0.1465,
+      "bss_vs_persist": 0.4748,
+      "pr_auc": 0.5289,
+      "roc_auc": 0.9411,
+      "ece": 0.0133,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 78283,
+          "pred_mean": 0.01,
+          "obs_freq": 0.0058
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 7448,
+          "pred_mean": 0.1462,
+          "obs_freq": 0.1082
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 4987,
+          "pred_mean": 0.2503,
+          "obs_freq": 0.2111
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 4869,
+          "pred_mean": 0.3558,
+          "obs_freq": 0.3504
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 2535,
+          "pred_mean": 0.4582,
+          "obs_freq": 0.4761
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 2033,
+          "pred_mean": 0.549,
+          "obs_freq": 0.5357
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 1538,
+          "pred_mean": 0.6366,
+          "obs_freq": 0.5442
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 933,
+          "pred_mean": 0.7476,
+          "obs_freq": 0.6109
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 742,
+          "pred_mean": 0.8467,
+          "obs_freq": 0.6685
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 324,
+          "pred_mean": 0.9339,
+          "obs_freq": 0.7068
+        }
+      ]
+    },
+    "UAAH": {
+      "n": 53222,
+      "base_rate": 0.0327,
+      "brier": 0.02162,
+      "bss_vs_clim": 0.2704,
+      "bss_vs_persist": 0.3439,
+      "pr_auc": 0.5141,
+      "roc_auc": 0.9598,
+      "ece": 0.0071,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 49471,
+          "pred_mean": 0.0067,
+          "obs_freq": 0.0096
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 1746,
+          "pred_mean": 0.1415,
+          "obs_freq": 0.189
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 781,
+          "pred_mean": 0.2452,
+          "obs_freq": 0.2919
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 547,
+          "pred_mean": 0.3519,
+          "obs_freq": 0.3729
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 204,
+          "pred_mean": 0.4608,
+          "obs_freq": 0.6127
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 150,
+          "pred_mean": 0.553,
+          "obs_freq": 0.74
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 147,
+          "pred_mean": 0.6363,
+          "obs_freq": 0.8163
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 84,
+          "pred_mean": 0.7459,
+          "obs_freq": 0.8929
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 73,
+          "pred_mean": 0.8409,
+          "obs_freq": 0.726
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 19,
+          "pred_mean": 0.9571,
+          "obs_freq": 0.9474
+        }
+      ]
+    },
+    "UAAT": {
+      "n": 51728,
+      "base_rate": 0.0289,
+      "brier": 0.02275,
+      "bss_vs_clim": 0.1206,
+      "bss_vs_persist": 0.2736,
+      "pr_auc": 0.3231,
+      "roc_auc": 0.9522,
+      "ece": 0.0065,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 46212,
+          "pred_mean": 0.0076,
+          "obs_freq": 0.0056
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2311,
+          "pred_mean": 0.1422,
+          "obs_freq": 0.1302
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1288,
+          "pred_mean": 0.2468,
+          "obs_freq": 0.2306
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1051,
+          "pred_mean": 0.3534,
+          "obs_freq": 0.2816
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 453,
+          "pred_mean": 0.4585,
+          "obs_freq": 0.3664
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 234,
+          "pred_mean": 0.5465,
+          "obs_freq": 0.4316
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 93,
+          "pred_mean": 0.6238,
+          "obs_freq": 0.2688
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 42,
+          "pred_mean": 0.7334,
+          "obs_freq": 0.381
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 41,
+          "pred_mean": 0.8351,
+          "obs_freq": 0.7073
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 3,
+          "pred_mean": 0.9323,
+          "obs_freq": 1.0
+        }
+      ]
+    },
+    "UACC": {
+      "n": 103770,
+      "base_rate": 0.0487,
+      "brier": 0.03465,
+      "bss_vs_clim": 0.1882,
+      "bss_vs_persist": 0.4433,
+      "pr_auc": 0.4313,
+      "roc_auc": 0.9264,
+      "ece": 0.0026,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 89098,
+          "pred_mean": 0.0134,
+          "obs_freq": 0.0134
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 6734,
+          "pred_mean": 0.142,
+          "obs_freq": 0.143
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 3480,
+          "pred_mean": 0.2492,
+          "obs_freq": 0.2167
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 2173,
+          "pred_mean": 0.3509,
+          "obs_freq": 0.3769
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 929,
+          "pred_mean": 0.4588,
+          "obs_freq": 0.493
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 568,
+          "pred_mean": 0.5468,
+          "obs_freq": 0.5898
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 378,
+          "pred_mean": 0.6387,
+          "obs_freq": 0.6005
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 202,
+          "pred_mean": 0.7424,
+          "obs_freq": 0.6634
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 165,
+          "pred_mean": 0.8455,
+          "obs_freq": 0.8061
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 43,
+          "pred_mean": 0.9514,
+          "obs_freq": 0.8837
+        }
+      ]
+    },
+    "UACK": {
+      "n": 57560,
+      "base_rate": 0.0195,
+      "brier": 0.01687,
+      "bss_vs_clim": 0.1217,
+      "bss_vs_persist": 0.3007,
+      "pr_auc": 0.2346,
+      "roc_auc": 0.8995,
+      "ece": 0.0072,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 53371,
+          "pred_mean": 0.0117,
+          "obs_freq": 0.0087
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2500,
+          "pred_mean": 0.1391,
+          "obs_freq": 0.0824
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 811,
+          "pred_mean": 0.2458,
+          "obs_freq": 0.1677
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 552,
+          "pred_mean": 0.3529,
+          "obs_freq": 0.317
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 191,
+          "pred_mean": 0.4563,
+          "obs_freq": 0.4555
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 75,
+          "pred_mean": 0.547,
+          "obs_freq": 0.3467
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 33,
+          "pred_mean": 0.6261,
+          "obs_freq": 0.3939
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 23,
+          "pred_mean": 0.7236,
+          "obs_freq": 0.5217
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 4,
+          "pred_mean": 0.8424,
+          "obs_freq": 1.0
+        }
+      ]
+    },
+    "UACP": {
+      "n": 57247,
+      "base_rate": 0.0377,
+      "brier": 0.02883,
+      "bss_vs_clim": 0.1759,
+      "bss_vs_persist": 0.2787,
+      "pr_auc": 0.3648,
+      "roc_auc": 0.9157,
+      "ece": 0.0015,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 51249,
+          "pred_mean": 0.0132,
+          "obs_freq": 0.0138
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 3056,
+          "pred_mean": 0.1401,
+          "obs_freq": 0.1459
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1428,
+          "pred_mean": 0.2464,
+          "obs_freq": 0.2388
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 867,
+          "pred_mean": 0.3504,
+          "obs_freq": 0.3414
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 297,
+          "pred_mean": 0.4569,
+          "obs_freq": 0.4646
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 161,
+          "pred_mean": 0.5488,
+          "obs_freq": 0.559
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 108,
+          "pred_mean": 0.6327,
+          "obs_freq": 0.6944
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 56,
+          "pred_mean": 0.7319,
+          "obs_freq": 0.8214
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 13,
+          "pred_mean": 0.8224,
+          "obs_freq": 1.0
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 12,
+          "pred_mean": 0.9545,
+          "obs_freq": 0.75
+        }
+      ]
+    },
+    "UADD": {
+      "n": 103778,
+      "base_rate": 0.0489,
+      "brier": 0.03147,
+      "bss_vs_clim": 0.2577,
+      "bss_vs_persist": 0.467,
+      "pr_auc": 0.523,
+      "roc_auc": 0.9516,
+      "ece": 0.0055,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 89313,
+          "pred_mean": 0.008,
+          "obs_freq": 0.0081
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 5158,
+          "pred_mean": 0.144,
+          "obs_freq": 0.1237
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2936,
+          "pred_mean": 0.249,
+          "obs_freq": 0.2435
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 2300,
+          "pred_mean": 0.353,
+          "obs_freq": 0.3365
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 986,
+          "pred_mean": 0.4573,
+          "obs_freq": 0.356
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 731,
+          "pred_mean": 0.5473,
+          "obs_freq": 0.4843
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 787,
+          "pred_mean": 0.6416,
+          "obs_freq": 0.5896
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 674,
+          "pred_mean": 0.7532,
+          "obs_freq": 0.5964
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 673,
+          "pred_mean": 0.8478,
+          "obs_freq": 0.6984
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 220,
+          "pred_mean": 0.9335,
+          "obs_freq": 0.8591
+        }
+      ]
+    },
+    "UAII": {
+      "n": 103720,
+      "base_rate": 0.0393,
+      "brier": 0.02605,
+      "bss_vs_clim": 0.2358,
+      "bss_vs_persist": 0.4546,
+      "pr_auc": 0.4862,
+      "roc_auc": 0.9584,
+      "ece": 0.0038,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 91720,
+          "pred_mean": 0.0073,
+          "obs_freq": 0.0056
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 4120,
+          "pred_mean": 0.1428,
+          "obs_freq": 0.1534
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2529,
+          "pred_mean": 0.2509,
+          "obs_freq": 0.2353
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 2458,
+          "pred_mean": 0.355,
+          "obs_freq": 0.3377
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 1262,
+          "pred_mean": 0.4579,
+          "obs_freq": 0.3914
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 836,
+          "pred_mean": 0.5448,
+          "obs_freq": 0.5227
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 374,
+          "pred_mean": 0.6291,
+          "obs_freq": 0.6444
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 211,
+          "pred_mean": 0.744,
+          "obs_freq": 0.7393
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 167,
+          "pred_mean": 0.8393,
+          "obs_freq": 0.8024
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 43,
+          "pred_mean": 0.958,
+          "obs_freq": 0.907
+        }
+      ]
+    },
+    "UAIT": {
+      "n": 103799,
+      "base_rate": 0.0287,
+      "brier": 0.02099,
+      "bss_vs_clim": 0.1932,
+      "bss_vs_persist": 0.422,
+      "pr_auc": 0.4161,
+      "roc_auc": 0.9551,
+      "ece": 0.0057,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 96834,
+          "pred_mean": 0.0055,
+          "obs_freq": 0.0097
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2888,
+          "pred_mean": 0.144,
+          "obs_freq": 0.1877
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1670,
+          "pred_mean": 0.2497,
+          "obs_freq": 0.2557
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1246,
+          "pred_mean": 0.3553,
+          "obs_freq": 0.3274
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 509,
+          "pred_mean": 0.4561,
+          "obs_freq": 0.4597
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 276,
+          "pred_mean": 0.5464,
+          "obs_freq": 0.5652
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 161,
+          "pred_mean": 0.6336,
+          "obs_freq": 0.6398
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 105,
+          "pred_mean": 0.7428,
+          "obs_freq": 0.7238
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 83,
+          "pred_mean": 0.839,
+          "obs_freq": 0.8554
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 27,
+          "pred_mean": 0.9599,
+          "obs_freq": 0.963
+        }
+      ]
+    },
+    "UAKD": {
+      "n": 64237,
+      "base_rate": 0.0535,
+      "brier": 0.03182,
+      "bss_vs_clim": 0.2925,
+      "bss_vs_persist": 0.4035,
+      "pr_auc": 0.5848,
+      "roc_auc": 0.9634,
+      "ece": 0.0142,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 57653,
+          "pred_mean": 0.0071,
+          "obs_freq": 0.011
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2268,
+          "pred_mean": 0.1445,
+          "obs_freq": 0.235
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1390,
+          "pred_mean": 0.2477,
+          "obs_freq": 0.3604
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1128,
+          "pred_mean": 0.3545,
+          "obs_freq": 0.4672
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 498,
+          "pred_mean": 0.4574,
+          "obs_freq": 0.6205
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 391,
+          "pred_mean": 0.5491,
+          "obs_freq": 0.6368
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 295,
+          "pred_mean": 0.6372,
+          "obs_freq": 0.7051
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 226,
+          "pred_mean": 0.7497,
+          "obs_freq": 0.823
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 265,
+          "pred_mean": 0.8435,
+          "obs_freq": 0.7434
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 123,
+          "pred_mean": 0.9406,
+          "obs_freq": 0.7724
+        }
+      ]
+    },
+    "UAKK": {
+      "n": 103643,
+      "base_rate": 0.0375,
+      "brier": 0.02669,
+      "bss_vs_clim": 0.2307,
+      "bss_vs_persist": 0.5082,
+      "pr_auc": 0.4382,
+      "roc_auc": 0.935,
+      "ece": 0.003,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 93205,
+          "pred_mean": 0.0116,
+          "obs_freq": 0.0119
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 5313,
+          "pred_mean": 0.141,
+          "obs_freq": 0.1293
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2213,
+          "pred_mean": 0.2486,
+          "obs_freq": 0.272
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1496,
+          "pred_mean": 0.3524,
+          "obs_freq": 0.4004
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 594,
+          "pred_mean": 0.4564,
+          "obs_freq": 0.5387
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 344,
+          "pred_mean": 0.5483,
+          "obs_freq": 0.6628
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 191,
+          "pred_mean": 0.6386,
+          "obs_freq": 0.6702
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 139,
+          "pred_mean": 0.7393,
+          "obs_freq": 0.6978
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 122,
+          "pred_mean": 0.8438,
+          "obs_freq": 0.8115
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 26,
+          "pred_mean": 0.9414,
+          "obs_freq": 0.9231
+        }
+      ]
+    },
+    "UAOO": {
+      "n": 103699,
+      "base_rate": 0.0402,
+      "brier": 0.02425,
+      "bss_vs_clim": 0.3009,
+      "bss_vs_persist": 0.4607,
+      "pr_auc": 0.5926,
+      "roc_auc": 0.9722,
+      "ece": 0.0109,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 95302,
+          "pred_mean": 0.0054,
+          "obs_freq": 0.0073
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 3285,
+          "pred_mean": 0.1453,
+          "obs_freq": 0.2323
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1842,
+          "pred_mean": 0.25,
+          "obs_freq": 0.3996
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1487,
+          "pred_mean": 0.3534,
+          "obs_freq": 0.4963
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 625,
+          "pred_mean": 0.4553,
+          "obs_freq": 0.5728
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 425,
+          "pred_mean": 0.549,
+          "obs_freq": 0.7106
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 308,
+          "pred_mean": 0.637,
+          "obs_freq": 0.7338
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 202,
+          "pred_mean": 0.7399,
+          "obs_freq": 0.7772
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 160,
+          "pred_mean": 0.8429,
+          "obs_freq": 0.8438
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 63,
+          "pred_mean": 0.9498,
+          "obs_freq": 0.9841
+        }
+      ]
+    },
+    "UARR": {
+      "n": 103705,
+      "base_rate": 0.0665,
+      "brier": 0.04241,
+      "bss_vs_clim": 0.2537,
+      "bss_vs_persist": 0.4903,
+      "pr_auc": 0.5264,
+      "roc_auc": 0.9398,
+      "ece": 0.0094,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 86320,
+          "pred_mean": 0.0112,
+          "obs_freq": 0.0129
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 6939,
+          "pred_mean": 0.1453,
+          "obs_freq": 0.1755
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 4202,
+          "pred_mean": 0.2484,
+          "obs_freq": 0.287
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 3024,
+          "pred_mean": 0.3533,
+          "obs_freq": 0.4388
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 1321,
+          "pred_mean": 0.456,
+          "obs_freq": 0.536
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 708,
+          "pred_mean": 0.5479,
+          "obs_freq": 0.637
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 535,
+          "pred_mean": 0.6351,
+          "obs_freq": 0.6673
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 326,
+          "pred_mean": 0.741,
+          "obs_freq": 0.7331
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 251,
+          "pred_mean": 0.8422,
+          "obs_freq": 0.8287
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 79,
+          "pred_mean": 0.9392,
+          "obs_freq": 0.9367
+        }
+      ]
+    },
+    "UASP": {
+      "n": 72832,
+      "base_rate": 0.0298,
+      "brier": 0.02304,
+      "bss_vs_clim": 0.1763,
+      "bss_vs_persist": 0.2955,
+      "pr_auc": 0.3625,
+      "roc_auc": 0.9142,
+      "ece": 0.0039,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 67572,
+          "pred_mean": 0.0102,
+          "obs_freq": 0.0126
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2788,
+          "pred_mean": 0.14,
+          "obs_freq": 0.1399
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 1341,
+          "pred_mean": 0.2468,
+          "obs_freq": 0.2685
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 666,
+          "pred_mean": 0.3496,
+          "obs_freq": 0.3859
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 260,
+          "pred_mean": 0.4546,
+          "obs_freq": 0.5385
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 101,
+          "pred_mean": 0.5472,
+          "obs_freq": 0.7228
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 55,
+          "pred_mean": 0.6379,
+          "obs_freq": 0.8909
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 30,
+          "pred_mean": 0.732,
+          "obs_freq": 0.9
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 19,
+          "pred_mean": 0.8315,
+          "obs_freq": 0.8947
+        }
+      ]
+    },
+    "UASS": {
+      "n": 66729,
+      "base_rate": 0.0169,
+      "brier": 0.01447,
+      "bss_vs_clim": 0.1151,
+      "bss_vs_persist": 0.307,
+      "pr_auc": 0.2398,
+      "roc_auc": 0.9091,
+      "ece": 0.0025,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 63288,
+          "pred_mean": 0.0087,
+          "obs_freq": 0.0085
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 2081,
+          "pred_mean": 0.14,
+          "obs_freq": 0.1004
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 766,
+          "pred_mean": 0.2452,
+          "obs_freq": 0.1893
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 373,
+          "pred_mean": 0.3523,
+          "obs_freq": 0.3137
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 144,
+          "pred_mean": 0.4544,
+          "obs_freq": 0.4931
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 35,
+          "pred_mean": 0.5424,
+          "obs_freq": 0.4
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 22,
+          "pred_mean": 0.6309,
+          "obs_freq": 0.6364
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 16,
+          "pred_mean": 0.7294,
+          "obs_freq": 0.9375
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 4,
+          "pred_mean": 0.8424,
+          "obs_freq": 0.5
+        }
+      ]
+    },
+    "UATE": {
+      "n": 103576,
+      "base_rate": 0.0436,
+      "brier": 0.03313,
+      "bss_vs_clim": 0.1793,
+      "bss_vs_persist": 0.4348,
+      "pr_auc": 0.3711,
+      "roc_auc": 0.9122,
+      "ece": 0.0041,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 91461,
+          "pred_mean": 0.0143,
+          "obs_freq": 0.0154
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 6532,
+          "pred_mean": 0.1418,
+          "obs_freq": 0.1718
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2758,
+          "pred_mean": 0.2468,
+          "obs_freq": 0.2712
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1584,
+          "pred_mean": 0.3495,
+          "obs_freq": 0.3365
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 549,
+          "pred_mean": 0.4557,
+          "obs_freq": 0.4681
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 280,
+          "pred_mean": 0.5462,
+          "obs_freq": 0.5
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 166,
+          "pred_mean": 0.6376,
+          "obs_freq": 0.5602
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 105,
+          "pred_mean": 0.7454,
+          "obs_freq": 0.819
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 94,
+          "pred_mean": 0.8432,
+          "obs_freq": 0.8723
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 47,
+          "pred_mean": 0.9604,
+          "obs_freq": 1.0
+        }
+      ]
+    },
+    "UATG": {
+      "n": 103698,
+      "base_rate": 0.0415,
+      "brier": 0.02961,
+      "bss_vs_clim": 0.1924,
+      "bss_vs_persist": 0.428,
+      "pr_auc": 0.4349,
+      "roc_auc": 0.936,
+      "ece": 0.0057,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 92850,
+          "pred_mean": 0.0089,
+          "obs_freq": 0.0135
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 4482,
+          "pred_mean": 0.1437,
+          "obs_freq": 0.1488
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2359,
+          "pred_mean": 0.2491,
+          "obs_freq": 0.2374
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1759,
+          "pred_mean": 0.3539,
+          "obs_freq": 0.315
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 942,
+          "pred_mean": 0.4579,
+          "obs_freq": 0.4788
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 572,
+          "pred_mean": 0.5465,
+          "obs_freq": 0.5385
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 323,
+          "pred_mean": 0.6376,
+          "obs_freq": 0.6037
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 203,
+          "pred_mean": 0.7465,
+          "obs_freq": 0.67
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 174,
+          "pred_mean": 0.8415,
+          "obs_freq": 0.8563
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 34,
+          "pred_mean": 0.95,
+          "obs_freq": 0.9118
+        }
+      ]
+    },
+    "UATT": {
+      "n": 103582,
+      "base_rate": 0.0304,
+      "brier": 0.02411,
+      "bss_vs_clim": 0.1431,
+      "bss_vs_persist": 0.4032,
+      "pr_auc": 0.3284,
+      "roc_auc": 0.9332,
+      "ece": 0.0056,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 91978,
+          "pred_mean": 0.0106,
+          "obs_freq": 0.0094
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 5895,
+          "pred_mean": 0.1438,
+          "obs_freq": 0.1087
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2905,
+          "pred_mean": 0.2476,
+          "obs_freq": 0.2017
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1674,
+          "pred_mean": 0.3503,
+          "obs_freq": 0.2939
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 576,
+          "pred_mean": 0.4569,
+          "obs_freq": 0.4462
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 292,
+          "pred_mean": 0.5473,
+          "obs_freq": 0.4623
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 151,
+          "pred_mean": 0.6361,
+          "obs_freq": 0.5563
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 51,
+          "pred_mean": 0.7189,
+          "obs_freq": 0.7059
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 53,
+          "pred_mean": 0.8405,
+          "obs_freq": 0.8302
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 7,
+          "pred_mean": 0.9418,
+          "obs_freq": 1.0
+        }
+      ]
+    },
+    "UAUU": {
+      "n": 97638,
+      "base_rate": 0.0449,
+      "brier": 0.03255,
+      "bss_vs_clim": 0.217,
+      "bss_vs_persist": 0.4235,
+      "pr_auc": 0.4248,
+      "roc_auc": 0.9179,
+      "ece": 0.0029,
+      "reliability_curve": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "count": 85671,
+          "pred_mean": 0.0127,
+          "obs_freq": 0.0141
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "count": 5760,
+          "pred_mean": 0.1419,
+          "obs_freq": 0.1554
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.30000000000000004,
+          "count": 2778,
+          "pred_mean": 0.2472,
+          "obs_freq": 0.2509
+        },
+        {
+          "bin_lo": 0.30000000000000004,
+          "bin_hi": 0.4,
+          "count": 1733,
+          "pred_mean": 0.3519,
+          "obs_freq": 0.3503
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "count": 667,
+          "pred_mean": 0.457,
+          "obs_freq": 0.4423
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6000000000000001,
+          "count": 411,
+          "pred_mean": 0.5475,
+          "obs_freq": 0.472
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.7000000000000001,
+          "count": 261,
+          "pred_mean": 0.6353,
+          "obs_freq": 0.7011
+        },
+        {
+          "bin_lo": 0.7000000000000001,
+          "bin_hi": 0.8,
+          "count": 163,
+          "pred_mean": 0.752,
+          "obs_freq": 0.8037
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 138,
+          "pred_mean": 0.84,
+          "obs_freq": 0.9203
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 56,
+          "pred_mean": 0.9438,
+          "obs_freq": 0.9643
+        }
+      ]
+    }
+  }
+}

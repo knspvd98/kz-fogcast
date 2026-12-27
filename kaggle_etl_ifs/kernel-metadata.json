@@ -1,0 +1,15 @@
+{
+  "id": "diasknspv/kz-ifs-ens-2021-2026-etl",
+  "title": "kz-ifs-ens-2021-2026-etl",
+  "code_file": "run_etl.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kz-aerodrome-minima"
+version = "0.1.0"
+description = "Probabilistic aviation minima (CAT-LOW/LIFR/IFR) forecasting for 19 Kazakhstan airports"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+etl = [
+    "dynamical-catalog>=1.1",
+    "icechunk>=2.6",
+    "xarray>=2025.1",
+    "zarr>=3.0",
+]
+ml = [
+    "lightgbm==4.7.0",
+    "scikit-learn==1.10.0",
+    "scipy>=1.14",
+]
+api = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.28",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kz_minima"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
