@@ -1,0 +1,307 @@
+{
+  "description": "12-month (4-season) head-to-head duel: frozen Kazakhstan nowcast model (marginalized over 19 KZ stations, zero retraining) vs official US National Weather Service TAFs at KJFK.",
+  "period_start": "2025-12-01T06:00:00+00:00",
+  "period_end": "2026-11-30T23:00:00+00:00",
+  "all_forecast_hours": {
+    "n_rows": 21834,
+    "n_lifr": 653,
+    "lifr_rate": 0.0299,
+    "oracle_state_rates": {
+      "clear": 0.0162,
+      "tempo_only": 0.1129,
+      "base": 0.5945
+    },
+    "models": {
+      "kz_zero_shot": {
+        "brier": 0.02456,
+        "log_loss": 0.09339,
+        "pr_auc": 0.4556,
+        "roc_auc": 0.935
+      },
+      "kz_oos_prior_shift": {
+        "brier": 0.02137,
+        "log_loss": 0.08218,
+        "pr_auc": 0.4525,
+        "roc_auc": 0.9318
+      },
+      "nws_taf_oracle_3state": {
+        "brier": 0.02139,
+        "log_loss": 0.09731,
+        "pr_auc": 0.2965,
+        "roc_auc": 0.731
+      },
+      "nws_taf_base": {
+        "brier": 0.02546,
+        "log_loss": 0.12641,
+        "pr_auc": 0.291,
+        "roc_auc": 0.7264
+      }
+    },
+    "bootstrap_vs_oracle_zero_shot": {
+      "n_days": 218,
+      "delta_brier_taf_minus_model": -0.00316,
+      "ci_95_low": -0.00834,
+      "ci_95_high": 0.00225,
+      "p_value_two_sided": 0.2264
+    },
+    "bootstrap_vs_oracle_oos_ps": {
+      "n_days": 218,
+      "delta_brier_taf_minus_model": 3e-05,
+      "ci_95_low": -0.00451,
+      "ci_95_high": 0.00464,
+      "p_value_two_sided": 0.9862
+    }
+  },
+  "unique_valid_hours": {
+    "n_rows": 5141,
+    "n_lifr": 147,
+    "lifr_rate": 0.0286,
+    "oracle_state_rates": {
+      "clear": 0.0104,
+      "tempo_only": 0.1429,
+      "base": 0.6327
+    },
+    "models": {
+      "kz_zero_shot": {
+        "brier": 0.01966,
+        "log_loss": 0.07441,
+        "pr_auc": 0.5861,
+        "roc_auc": 0.9582
+      },
+      "kz_oos_prior_shift": {
+        "brier": 0.01728,
+        "log_loss": 0.06594,
+        "pr_auc": 0.5804,
+        "roc_auc": 0.9559
+      },
+      "nws_taf_oracle_3state": {
+        "brier": 0.01699,
+        "log_loss": 0.07612,
+        "pr_auc": 0.4184,
+        "roc_auc": 0.8172
+      },
+      "nws_taf_base": {
+        "brier": 0.02141,
+        "log_loss": 0.11315,
+        "pr_auc": 0.4108,
+        "roc_auc": 0.8109
+      }
+    },
+    "bootstrap_vs_oracle_zero_shot": {
+      "n_days": 218,
+      "delta_brier_taf_minus_model": -0.00268,
+      "ci_95_low": -0.00753,
+      "ci_95_high": 0.00221,
+      "p_value_two_sided": 0.2748
+    },
+    "bootstrap_vs_oracle_oos_ps": {
+      "n_days": 218,
+      "delta_brier_taf_minus_model": -0.0003,
+      "ci_95_low": -0.00499,
+      "ci_95_high": 0.00435,
+      "p_value_two_sided": 0.8918
+    }
+  },
+  "by_season": {
+    "DJF": {
+      "n_rows": 9246,
+      "n_lifr": 448,
+      "lifr_rate": 0.0485,
+      "oracle_state_rates": {
+        "clear": 0.0221,
+        "tempo_only": 0.2188,
+        "base": 0.7357
+      },
+      "models": {
+        "kz_zero_shot": {
+          "brier": 0.03734,
+          "log_loss": 0.13814,
+          "pr_auc": 0.5486,
+          "roc_auc": 0.9346
+        },
+        "kz_oos_prior_shift": {
+          "brier": 0.0311,
+          "log_loss": 0.11607,
+          "pr_auc": 0.5486,
+          "roc_auc": 0.9346
+        },
+        "nws_taf_oracle_3state": {
+          "brier": 0.02832,
+          "log_loss": 0.12442,
+          "pr_auc": 0.4343,
+          "roc_auc": 0.7755
+        },
+        "nws_taf_base": {
+          "brier": 0.03083,
+          "log_loss": 0.14396,
+          "pr_auc": 0.4243,
+          "roc_auc": 0.7684
+        }
+      },
+      "bootstrap_vs_oracle_zero_shot": {
+        "n_days": 90,
+        "delta_brier_taf_minus_model": -0.00902,
+        "ci_95_low": -0.01939,
+        "ci_95_high": 0.00202,
+        "p_value_two_sided": 0.1
+      },
+      "bootstrap_vs_oracle_oos_ps": {
+        "n_days": 90,
+        "delta_brier_taf_minus_model": -0.00278,
+        "ci_95_low": -0.0122,
+        "ci_95_high": 0.00621,
+        "p_value_two_sided": 0.5498
+      }
+    },
+    "JJA": {
+      "n_rows": 3216,
+      "n_lifr": 8,
+      "lifr_rate": 0.0025,
+      "oracle_state_rates": {
+        "clear": 0.0025,
+        "tempo_only": 0.0,
+        "base": 0.0
+      },
+      "models": {
+        "kz_zero_shot": {
+          "brier": 0.00364,
+          "log_loss": 0.02565,
+          "pr_auc": 0.0153,
+          "roc_auc": 0.8805
+        },
+        "kz_oos_prior_shift": {
+          "brier": 0.00273,
+          "log_loss": 0.0183,
+          "pr_auc": 0.0153,
+          "roc_auc": 0.8805
+        },
+        "nws_taf_oracle_3state": {
+          "brier": 0.00248,
+          "log_loss": 0.01736,
+          "pr_auc": 0.0025,
+          "roc_auc": 0.5089
+        },
+        "nws_taf_base": {
+          "brier": 0.02069,
+          "log_loss": 0.1108,
+          "pr_auc": 0.0025,
+          "roc_auc": 0.4911
+        }
+      },
+      "bootstrap_vs_oracle_zero_shot": {
+        "n_days": 33,
+        "delta_brier_taf_minus_model": -0.00116,
+        "ci_95_low": -0.00228,
+        "ci_95_high": -0.0001,
+        "p_value_two_sided": 0.0334
+      },
+      "bootstrap_vs_oracle_oos_ps": {
+        "n_days": 33,
+        "delta_brier_taf_minus_model": -0.00025,
+        "ci_95_low": -0.00062,
+        "ci_95_high": 0.00018,
+        "p_value_two_sided": 0.232
+      }
+    },
+    "MAM": {
+      "n_rows": 3323,
+      "n_lifr": 115,
+      "lifr_rate": 0.0346,
+      "oracle_state_rates": {
+        "clear": 0.0181,
+        "tempo_only": 0.0,
+        "base": 0.5816
+      },
+      "models": {
+        "kz_zero_shot": {
+          "brier": 0.02955,
+          "log_loss": 0.10837,
+          "pr_auc": 0.2584,
+          "roc_auc": 0.9095
+        },
+        "kz_oos_prior_shift": {
+          "brier": 0.03123,
+          "log_loss": 0.12318,
+          "pr_auc": 0.2584,
+          "roc_auc": 0.9095
+        },
+        "nws_taf_oracle_3state": {
+          "brier": 0.02432,
+          "log_loss": 0.10741,
+          "pr_auc": 0.3058,
+          "roc_auc": 0.7425
+        },
+        "nws_taf_base": {
+          "brier": 0.02931,
+          "log_loss": 0.13902,
+          "pr_auc": 0.3057,
+          "roc_auc": 0.7414
+        }
+      },
+      "bootstrap_vs_oracle_zero_shot": {
+        "n_days": 34,
+        "delta_brier_taf_minus_model": -0.00523,
+        "ci_95_low": -0.01291,
+        "ci_95_high": 0.00072,
+        "p_value_two_sided": 0.1042
+      },
+      "bootstrap_vs_oracle_oos_ps": {
+        "n_days": 34,
+        "delta_brier_taf_minus_model": -0.00691,
+        "ci_95_low": -0.01914,
+        "ci_95_high": 0.00238,
+        "p_value_two_sided": 0.1882
+      }
+    },
+    "SON": {
+      "n_rows": 6049,
+      "n_lifr": 82,
+      "lifr_rate": 0.0136,
+      "oracle_state_rates": {
+        "clear": 0.0136,
+        "tempo_only": 0.0,
+        "base": 0.0
+      },
+      "models": {
+        "kz_zero_shot": {
+          "brier": 0.0134,
+          "log_loss": 0.05276,
+          "pr_auc": 0.3486,
+          "roc_auc": 0.976
+        },
+        "kz_oos_prior_shift": {
+          "brier": 0.01098,
+          "log_loss": 0.04182,
+          "pr_auc": 0.3486,
+          "roc_auc": 0.976
+        },
+        "nws_taf_oracle_3state": {
+          "brier": 0.01337,
+          "log_loss": 0.07168,
+          "pr_auc": 0.0136,
+          "roc_auc": 0.5031
+        },
+        "nws_taf_base": {
+          "brier": 0.01768,
+          "log_loss": 0.10094,
+          "pr_auc": 0.0136,
+          "roc_auc": 0.4983
+        }
+      },
+      "bootstrap_vs_oracle_zero_shot": {
+        "n_days": 61,
+        "delta_brier_taf_minus_model": -2e-05,
+        "ci_95_low": -0.00551,
+        "ci_95_high": 0.00616,
+        "p_value_two_sided": 0.9626
+      },
+      "bootstrap_vs_oracle_oos_ps": {
+        "n_days": 61,
+        "delta_brier_taf_minus_model": 0.00239,
+        "ci_95_low": -0.0013,
+        "ci_95_high": 0.00691,
+        "p_value_two_sided": 0.253
+      }
+    }
+  }
+}
