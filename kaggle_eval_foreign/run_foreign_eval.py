@@ -99,6 +99,8 @@ def download_iem_metar() -> Path:
 
 
 def download_gfs_1y() -> Path:
+    import subprocess, sys
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "dynamical-catalog", "icechunk", "zarr", "xarray"])
     import dynamical_catalog
     import numpy as np
     import xarray as xr
@@ -108,14 +110,16 @@ def download_gfs_1y() -> Path:
         print(f"[skip] {out}")
         return out
 
+    from concurrent.futures import ThreadPoolExecutor
+
     sts = list(FOREIGN_STATIONS.keys())
     lats = xr.DataArray([FOREIGN_STATIONS[s]["lat"] for s in sts], dims="station", coords={"station": sts})
     lons = xr.DataArray([FOREIGN_STATIONS[s]["lon"] for s in sts], dims="station", coords={"station": sts})
     ds = dynamical_catalog.open("noaa-gfs-forecast", chunks=None)
 
-    months = pd.period_range(START, END, freq="M")
-    parts = []
-    for p in months:
+    months = list(pd.period_range(START, END, freq="M"))
+
+    def _fetch_month(p: pd.Period) -> pd.DataFrame:
         m_start = max(pd.Timestamp(START), p.start_time)
         m_end = min(pd.Timestamp(END), p.end_time)
         print(f"[fetch GFS] {p} ({m_start} .. {m_end})", flush=True)
@@ -132,7 +136,11 @@ def download_gfs_1y() -> Path:
         df_m["init_time"] = pd.to_datetime(df_m["init_time"], utc=True)
         df_m["lead_h"] = (pd.to_timedelta(df_m["lead_time"]).dt.total_seconds() / 3600).astype("int16")
         df_m["valid_utc"] = df_m["init_time"] + pd.to_timedelta(df_m["lead_h"], unit="h")
-        parts.append(df_m.drop(columns=["lead_time", "latitude", "longitude"], errors="ignore"))
+        print(f"[done GFS] {p}: {len(df_m):,} rows", flush=True)
+        return df_m.drop(columns=["lead_time", "latitude", "longitude"], errors="ignore")
+
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        parts = list(ex.map(_fetch_month, months))
 
     full = pd.concat(parts, ignore_index=True)
     full.to_parquet(out, index=False)
