@@ -145,7 +145,7 @@ def main() -> None:
     ds = pd.read_parquet(DATASET)
     ds = ds[ds["issue_time"] >= pd.Timestamp("2026-11-27T00:00:00Z")].dropna(subset=["lifr"]).copy()
 
-    # 3. Pair strictly causally across all prior uncancelled bulletins (matches scorecard.py).
+    # 3. Pair against prior uncancelled bulletins available at issue_time (matches scorecard.py).
     keep_idx = []
     taf_base_list = []
     taf_any_list = []

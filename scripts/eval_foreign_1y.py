@@ -1,13 +1,12 @@
-"""Honest 12-month (2025-12 .. 2026-11) out-of-sample foreign validation across 8 airports.
+"""12-month (2025-12 .. 2026-11) out-of-sample foreign validation across 8 airports.
 
 Includes:
-  - Exact 12-month window (no double-counted December).
-  - 8 unseen foreign airports across 4 regions: EDDF, EGLL, LIML, OMDB, UCFM, UCFO, KSFO, KJFK
+  - 12-month window (no double-counted December).
+  - 8 unseen foreign airports: EDDF, EGLL, LIML, OMDB, UCFM, UCFO, KSFO, KJFK
     (US statute-mile visibility parsed via _parse_us_sm_vis_m; IEM FAA LIDs mapped to ICAO).
-  - Reports marginalized predictions across all 19 KZ station_idx values (so unseen airports
-    do NOT silently impersonate UAAA/station_idx=0).
-  - Uses strict OUT-OF-SAMPLE Leave-One-Season-Out (LOSO) and chronological H1 -> H2 splits
-    for both prior-shift recalibration and seasonal climatology.
+  - Marginalized predictions across all 19 KZ station_idx values.
+  - Leave-One-Season-Out (LOSO) and chronological H1 -> H2 splits
+    for prior-shift recalibration and seasonal climatology.
   - Uses half-open horizon bins (0, 6], (6, 12], (12, 24], (24, 48] so zero rows are dropped.
   - Reports both forecast-hour rows and unique (station, valid_utc) latest-issue hours.
 """
@@ -258,7 +257,7 @@ def main() -> None:
     # Unique (station, valid_utc) latest-issue hours
     uniq = df.sort_values("issue_time").drop_duplicates(subset=["station", "valid_utc"], keep="last")
 
-    # Half-open horizon bins: (0, 6], (6, 12], (12, 24], (24, 48] -> ZERO dropped rows
+    # Half-open horizon bins: (0, 6], (6, 12], (12, 24], (24, 48]
     by_horizon = {}
     for lo, hi, label in [(0, 6, "00_06h"), (6, 12, "06_12h"), (12, 24, "12_24h"), (24, 48, "24_48h")]:
         g = df[(df["horizon_from_issue_h"] > lo) & (df["horizon_from_issue_h"] <= hi)]

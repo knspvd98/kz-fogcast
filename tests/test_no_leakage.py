@@ -44,7 +44,7 @@ def _make_gfs(init: pd.Timestamp, station: str = "UATT") -> pd.DataFrame:
 
 
 def test_uatt_1726z_speci_never_leaks_into_1700z_issue():
-    # Regression test for P0-1 (UATT 2026-12-25: 17:00Z=10000m, 17:26Z=600m FZFG)
+    # UATT 2026-12-25: 17:00Z=10000m, 17:26Z=600m FZFG
     init = pd.Timestamp("2026-12-25T12:00:00Z")  # issue_time = 17:00Z
     gfs = _make_gfs(init, station="UATT")
 
