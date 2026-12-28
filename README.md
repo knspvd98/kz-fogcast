@@ -45,7 +45,7 @@ Across categories for `v2_routed`: `CAT-LOW` (`PR-AUC 0.2847`, `ECE 0.0019`), `L
 
 ### Kazakhstan vs official TAFs (December 2026)
 
-19 airports, 31 days (`2026-11-27` – `2026-12-27`), 1,989 unique AWC bulletins stored in [`awc_taf_dec2026.jsonl`](data/eval/awc_taf_dec2026.jsonl). Pairing requires `dbPopTime <= model_issue_time` with prior-TAF fallback and conservative `BECMG` worsening.
+19 airports, 31 days (`2026-11-27` – `2026-12-27`), 1,989 unique AWC bulletins (raw bulletin file omitted from `main`; SHA-256 `2bcf4f1914529008d83d835d80d3ccec96dd0eed8979a225e680e9c6da83f687` — see [NOTICE.md](NOTICE.md)). Pairing requires `dbPopTime <= model_issue_time` with prior-TAF fallback and conservative `BECMG` worsening.
 
 | Forecast | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
 | :--- | ---: | ---: | ---: | ---: |
@@ -147,4 +147,11 @@ The Python package inside `src/` stays named `kz_minima` for compatibility with 
 
 ## Data & License
 
-Weather data from NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and [Aviation Weather Center](https://aviationweather.gov/). Code is released under the [MIT License](LICENSE).
+- **Code & documentation:** [MIT License](LICENSE) (Copyright © 2026 Dias Konyspayev). The MIT license applies **only** to original code and documentation, not to third-party weather data or raw aviation bulletins.
+- **Derived evaluation tables:** author-derived statistics and metrics under `data/eval/` are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), subject to upstream notices.
+- **Third-party sources:** NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and [NOAA Aviation Weather Center](https://aviationweather.gov/). Raw international AWC TAF texts are excluded from `main`; full notices and file-level scope are in [NOTICE.md](NOTICE.md).
+
+> These results are based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
+> © 2021–2026 European Centre for Medium-Range Weather Forecasts (ECMWF). Source [www.ecmwf.int](https://www.ecmwf.int/).
+> This data is published under a Creative Commons Attribution 4.0 International (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
+> ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.
