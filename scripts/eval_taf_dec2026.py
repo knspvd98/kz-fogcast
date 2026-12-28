@@ -15,6 +15,7 @@ Writes:
 
 from __future__ import annotations
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -109,12 +110,25 @@ def _evaluate_subset(frame: pd.DataFrame) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Evaluate v2_routed against December 2026 KZ AWC TAFs.")
+    ap.add_argument("--taf-jsonl", type=Path, default=TAF_JSONL, help="Path to awc_taf_dec2026.jsonl")
+    ap.add_argument("--dataset", type=Path, default=DATASET, help="Path to train_dataset.parquet")
+    ap.add_argument("--bundle", type=Path, default=BUNDLE, help="Path to models/bundle.pkl")
+    args = ap.parse_args()
+
+    for label, p in (("TAF archive", args.taf_jsonl), ("dataset", args.dataset), ("model bundle", args.bundle)):
+        if not p.exists():
+            raise SystemExit(
+                f"Missing {label}: {p}. Raw AWC bulletins and training parquet are omitted from main; "
+                "pass --taf-jsonl / --dataset / --bundle or use the standalone Zenodo reproduction dataset."
+            )
+
     # 1. Deduplicate unique bulletins and index hourly expansions + CNL timestamps.
     seen_bulletins = set()
     forecasts: dict[tuple[str, pd.Timestamp], list[tuple[pd.Timestamp, pd.Timestamp, int, int]]] = defaultdict(list)
     cancellations: dict[str, list[tuple[pd.Timestamp, pd.Timestamp]]] = defaultdict(list)
 
-    with TAF_JSONL.open(encoding="utf-8") as f:
+    with args.taf_jsonl.open(encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
             st = rec.get("icaoId")
@@ -140,9 +154,9 @@ def main() -> None:
                 )
 
     # 2. Load frozen model bundle verifying BOTH bundle.pkl and train_dataset.parquet SHA-256.
-    bundle = load_bundle(BUNDLE, DATASET)
+    bundle = load_bundle(args.bundle, args.dataset)
     bundle_meta = json.loads(Path("models/bundle.json").read_text(encoding="utf-8"))
-    ds = pd.read_parquet(DATASET)
+    ds = pd.read_parquet(args.dataset)
     ds = ds[ds["issue_time"] >= pd.Timestamp("2026-11-27T00:00:00Z")].dropna(subset=["lifr"]).copy()
 
     # 3. Pair against prior uncancelled bulletins available at issue_time (matches scorecard.py).

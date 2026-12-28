@@ -134,9 +134,9 @@ pytest tests/ -v
 uvicorn kz_minima.api.main:app --reload
 cd web && npm ci && npm run dev
 
-# Reproduce benchmarks (requires local processed datasets)
-python scripts/eval_taf_dec2026.py
-python scripts/eval_taf_dec2026_breakdown.py
+# Reproduce benchmarks (requires local processed datasets & external AWC TAF archive)
+python scripts/eval_taf_dec2026.py --taf-jsonl /path/to/awc_taf_dec2026.jsonl
+python scripts/eval_taf_dec2026_breakdown.py --taf-jsonl /path/to/awc_taf_dec2026.jsonl
 python scripts/eval_foreign_1y.py
 python scripts/eval_kjfk_1y_vs_taf.py
 ```
@@ -149,7 +149,7 @@ The Python package inside `src/` stays named `kz_minima` for compatibility with 
 
 - **Code & documentation:** [MIT License](LICENSE) (Copyright © 2026 Dias Konyspayev). The MIT license applies **only** to original code and documentation, not to third-party weather data or raw aviation bulletins.
 - **Derived evaluation tables:** author-derived statistics and metrics under `data/eval/` are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), subject to upstream notices.
-- **Third-party sources:** NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and [NOAA Aviation Weather Center](https://aviationweather.gov/). Raw international AWC TAF texts are excluded from `main`; full notices and file-level scope are in [NOTICE.md](NOTICE.md).
+- **Third-party sources:** NOAA GFS and ECMWF IFS ENS via [dynamical.org](https://dynamical.org/) (CC BY 4.0), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and [NOAA Aviation Weather Center](https://aviationweather.gov/). The bulk December 2026 AWC TAF archive is excluded from `main`, and current operational `METAR`/`TAF` display strings in `public/snapshots/` are excluded from the MIT grant; full notices and file-level scope are in [NOTICE.md](NOTICE.md).
 
 > These results are based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
 > © 2021–2026 European Centre for Medium-Range Weather Forecasts (ECMWF). Source [www.ecmwf.int](https://www.ecmwf.int/).

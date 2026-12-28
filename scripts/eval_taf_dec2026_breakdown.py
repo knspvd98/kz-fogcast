@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -44,10 +45,23 @@ def _score_group(g: pd.DataFrame) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Horizon and per-airport breakdown for Dec 2026 KZ TAF duel.")
+    ap.add_argument("--taf-jsonl", type=Path, default=TAF_JSONL, help="Path to awc_taf_dec2026.jsonl")
+    ap.add_argument("--dataset", type=Path, default=DATASET, help="Path to train_dataset.parquet")
+    ap.add_argument("--bundle", type=Path, default=BUNDLE, help="Path to models/bundle.pkl")
+    args = ap.parse_args()
+
+    for label, p in (("TAF archive", args.taf_jsonl), ("dataset", args.dataset), ("model bundle", args.bundle)):
+        if not p.exists():
+            raise SystemExit(
+                f"Missing {label}: {p}. Raw AWC bulletins and training parquet are omitted from main; "
+                "pass --taf-jsonl / --dataset / --bundle or use the standalone Zenodo reproduction dataset."
+            )
+
     seen = set()
     forecasts = defaultdict(list)
     cancellations = defaultdict(list)
-    with TAF_JSONL.open(encoding="utf-8") as f:
+    with args.taf_jsonl.open(encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
             st, issue_s, db_pop_s, raw = rec.get("icaoId"), rec.get("issueTime"), rec.get("dbPopTime"), rec.get("rawTAF") or ""
@@ -69,8 +83,8 @@ def main() -> None:
                     (issue_ts, avail_ts, int(hr["taf_base_lifr"]), int(hr["taf_any_lifr"]))
                 )
 
-    bundle = load_bundle(BUNDLE, DATASET)
-    ds = pd.read_parquet(DATASET)
+    bundle = load_bundle(args.bundle, args.dataset)
+    ds = pd.read_parquet(args.dataset)
     ds = ds[ds["issue_time"] >= pd.Timestamp("2026-11-27T00:00:00Z")].dropna(subset=["lifr"]).copy()
 
     keep_idx, tb, ta = [], [], []
