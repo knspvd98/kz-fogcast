@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { currentView, loadArchiveDuel, loadBacktest, loadScorecard, loadSnapshot } from "./api";
+import { currentView, loadArchiveDuel, loadBacktest, loadScorecard, loadSnapshot, snapshotAgeHours } from "./api";
 import { ForecastChart } from "./components/ForecastChart";
 import { KzMap } from "./components/KzMap";
 import type { AirportData, ArchiveDuelReport, BacktestReport, Scorecard, Snapshot } from "./types";
@@ -183,6 +183,16 @@ export function App() {
             className="mb-4 rounded-xl border border-[#fde68a] bg-[#fffbeb] px-4 py-3 text-[13px] text-[#92400e]"
           >
             Snapshot is stale. Last update {shortUtc(source.generated_at_utc)}
+          </div>
+        )}
+
+        {snapshot && snapshotAgeHours(snapshot, now) > 8 && (
+          <div
+            role="status"
+            className="mb-4 rounded-xl border border-[#fde68a] bg-[#fffbeb] px-4 py-2.5 text-[13px] text-[#92400e]"
+          >
+            Scheduled cycle delayed ({Math.floor(snapshotAgeHours(snapshot, now))}h since{" "}
+            {shortUtc(snapshot.generated_at_utc)}). Showing remaining valid forecast hours.
           </div>
         )}
 

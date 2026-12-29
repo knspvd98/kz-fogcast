@@ -89,20 +89,24 @@ export function loadBacktest() {
   ).catch(() => null);
 }
 
+export function snapshotAgeHours(s: Snapshot, now: number): number {
+  return Math.max(0, (now - Date.parse(s.generated_at_utc)) / HOUR);
+}
+
 export function currentView(s: Snapshot, now: number): Snapshot | null {
-  if (now - Date.parse(s.generated_at_utc) > 8 * HOUR) return null;
+  if (now - Date.parse(s.generated_at_utc) > 24 * HOUR) return null;
   const airports: Snapshot["airports"] = {};
   for (const a of Object.values(s.airports)) {
     const forecast = a.forecast
       .filter(p => Date.parse(p.valid_utc) > now)
       .map(p => ({ ...p, lead_h: Math.max(1, Math.ceil((Date.parse(p.valid_utc) - now) / HOUR)) }));
+    if (!forecast.length) return null;
     const near = forecast.filter(p => Date.parse(p.valid_utc) <= now + 12 * HOUR);
-    if (!near.length) return null;
     const m = a.current_metar;
     airports[a.icao] = {
       ...a, forecast,
       current_metar: m && now - Date.parse(m.report_time) <= 2 * HOUR ? m : null,
-      peak_lifr_12h: Math.max(...near.map(p => p.p_lifr)),
+      peak_lifr_12h: Math.max(...(near.length ? near : forecast).map(p => p.p_lifr)),
       peak_lifr_48h: Math.max(...forecast.map(p => p.p_lifr)),
     };
   }

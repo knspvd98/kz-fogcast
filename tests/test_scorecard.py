@@ -119,3 +119,55 @@ def test_dbpoptime_and_zero_event_guard(tmp_path):
     )
     assert out["n_paired_hours"] == 32
     assert out["status"] == "accumulating"
+
+
+def test_active_scorecard_includes_frozen_3state_taf(tmp_path):
+    metar, taf, history = [tmp_path / k for k in ["metar", "taf", "history"]]
+    for folder in metar, taf, history:
+        folder.mkdir()
+    model_id = "a" * 64
+    metar_rows, taf_rows = [], []
+    # 7 days * 20 hours = 140 paired hours (>= 100), 14 LIFR positives (>= 10)
+    for day in range(1, 8):
+        issue = f"2026-12-{day:02}T01:15:00Z"
+        taf_rows.append(
+            dict(
+                icaoId="UAAA",
+                issueTime=f"2026-12-{day:02}T01:05:00Z",
+                dbPopTime=f"2026-12-{day:02}T01:08:00Z",
+                fetched_at_utc=f"2026-12-{day:02}T01:10:00Z",
+                rawTAF=f"TAF UAAA {day:02}0105Z {day:02}02/{day + 1:02}02 9999 CAVOK",
+            )
+        )
+        fcst = []
+        for h in range(2, 22):
+            v = f"2026-12-{day:02}T{h:02}:00:00Z"
+            is_fog = h in (2, 3)
+            raw_ob = f"METAR UAAA {day:02}{h:02}00Z 00000MPS {'0400 FG VV001' if is_fog else '9999 CAVOK'}"
+            metar_rows.append(
+                dict(
+                    icaoId="UAAA",
+                    reportTime=v,
+                    fetched_at_utc=f"2026-12-{day:02}T{h:02}:30:00Z",
+                    rawOb=raw_ob,
+                )
+            )
+            fcst.append(dict(valid_utc=v, p_lifr=0.5 if is_fog else 0.05))
+        snap = dict(
+            generated_at_utc=issue,
+            model_issue_utc=issue,
+            model_mode="lightgbm_v2_routed",
+            model_sha256=model_id,
+            is_synthetic=False,
+            airports={"UAAA": {"forecast": fcst}},
+        )
+        (history / f"d{day}.json").write_text(json.dumps(snap))
+    (metar / "m.jsonl").write_text("\n".join(json.dumps(r) for r in metar_rows))
+    (taf / "t.jsonl").write_text("\n".join(json.dumps(r) for r in taf_rows))
+    out = build_scorecard(
+        metar, taf, history, tmp_path / "score.json", model_id, pd.Timestamp("2026-12-20T00:00:00Z")
+    )
+    assert out["status"] == "active"
+    assert "taf_3state_brier" in out["overall"]
+    assert "bss_vs_taf_3state" in out["overall"]
+    assert 0.0 <= out["overall"]["taf_3state_brier"] <= 1.0

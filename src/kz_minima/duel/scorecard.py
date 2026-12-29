@@ -46,6 +46,10 @@ def _utc(value):
         return None
 
 
+# Frozen 3-state TAF calibration from the Dec 2026 KZ evaluation (clear / TEMPO-only / base LIFR)
+TAF_3STATE_FROZEN = {0: 0.0335, 1: 0.1803, 2: 0.5256}
+
+
 def _taf_any_prob(hr: dict) -> float:
     if hr.get("taf_base_lifr"):
         return 0.95
@@ -158,6 +162,7 @@ def build_scorecard(
                     obs_lifr=obs[key],
                     p_lifr=prob,
                     taf_base_lifr=int(hr["taf_base_lifr"]),
+                    taf_any_lifr=int(hr["taf_any_lifr"]),
                     taf_any_prob=_taf_any_prob(hr),
                 )
 
@@ -207,10 +212,17 @@ def build_scorecard(
     pm = paired["p_lifr"].to_numpy(dtype=float)
     pt_base = np.clip(paired["taf_base_lifr"].to_numpy(dtype=float), 0.05, 0.95)
     pt_any = paired["taf_any_prob"].to_numpy(dtype=float)
+    taf_state = np.where(
+        paired["taf_base_lifr"].to_numpy(dtype=int) == 1,
+        2,
+        np.where(paired["taf_any_lifr"].to_numpy(dtype=int) == 1, 1, 0),
+    )
+    pt_3state = np.array([TAF_3STATE_FROZEN[int(s)] for s in taf_state], dtype=float)
 
     brier_m = float(np.mean((pm - y) ** 2))
     brier_taf_base = float(np.mean((pt_base - y) ** 2))
     brier_taf_any = float(np.mean((pt_any - y) ** 2))
+    brier_taf_3state = float(np.mean((pt_3state - y) ** 2))
 
     by_airport = {}
     for st, grp in paired.groupby("station"):
@@ -233,8 +245,10 @@ def build_scorecard(
             "model_brier": round(brier_m, 4),
             "taf_base_brier": round(brier_taf_base, 4),
             "taf_any_brier": round(brier_taf_any, 4),
+            "taf_3state_brier": round(brier_taf_3state, 4),
             "bss_vs_taf_base": round(1.0 - brier_m / max(brier_taf_base, 1e-6), 4),
             "bss_vs_taf_any": round(1.0 - brier_m / max(brier_taf_any, 1e-6), 4),
+            "bss_vs_taf_3state": round(1.0 - brier_m / max(brier_taf_3state, 1e-6), 4),
         },
         "by_airport": by_airport,
     }
