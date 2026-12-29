@@ -4,11 +4,13 @@ Hourly probabilities for fog, low visibility, and low cloud ceiling (`CAT-LOW`, 
 
 - **Live dashboard:** https://knspvd98.github.io/kz-fogcast/
 - **Observation logger:** https://github.com/knspvd98/kz-taf-logger
+- **Reproduction dataset (Zenodo):** https://doi.org/10.5281/zenodo.25754041
 
 [![CI](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/deploy-pages.yml)
 [![Live Inference](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml/badge.svg)](https://github.com/knspvd98/kz-fogcast/actions/workflows/live-inference.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695524.svg)](https://doi.org/10.5281/zenodo.25695524)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695524.svg)](https://doi.org/10.5281/zenodo.25695524)
+[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25754041.svg)](https://doi.org/10.5281/zenodo.25754041)
 [![MIT](https://img.shields.io/badge/license-MIT-grey.svg)](LICENSE)
 
 *Research prototype. Not for operational flight dispatch.*
@@ -134,7 +136,12 @@ pytest tests/ -v
 uvicorn kz_minima.api.main:app --reload
 cd web && npm ci && npm run dev
 
-# Reproduce benchmarks (requires local processed datasets & external AWC TAF archive)
+# Offline reproduction (recommended): download the standalone Zenodo dataset
+# https://doi.org/10.5281/zenodo.25754041 (kz-fogcast-reproduction-1.0.0.zip)
+unzip kz-fogcast-reproduction-1.0.0.zip && cd kz-fogcast-reproduction-1.0.0
+docker build -t fogcast-review . && docker run --rm fogcast-review
+
+# Or rerun benchmark scripts locally (requires local processed datasets & external AWC TAF archive)
 python scripts/eval_taf_dec2026.py --taf-jsonl /path/to/awc_taf_dec2026.jsonl
 python scripts/eval_taf_dec2026_breakdown.py --taf-jsonl /path/to/awc_taf_dec2026.jsonl
 python scripts/eval_foreign_1y.py

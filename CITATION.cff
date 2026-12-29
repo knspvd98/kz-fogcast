@@ -10,8 +10,18 @@ repository-code: "https://github.com/knspvd98/kz-fogcast"
 url: "https://knspvd98.github.io/kz-fogcast/"
 doi: "10.5281/zenodo.25695524"
 license: MIT
-version: "1.0.1"
-date-released: "2026-12-27"
+version: "1.0.2"
+date-released: "2026-12-29"
+references:
+  - type: dataset
+    title: "KZ Fogcast reproduction dataset for low visibility and ceiling forecasts at Kazakhstan airports"
+    authors:
+      - given-names: Dias
+        family-names: Konyspayev
+        orcid: "https://orcid.org/0009-0006-0332-6200"
+    doi: "10.5281/zenodo.25754041"
+    version: "1.0.0"
+    year: 2026
 keywords:
   - aviation-weather
   - fog-forecasting
