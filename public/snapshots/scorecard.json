@@ -1,9 +1,9 @@
 {
   "status": "accumulating",
-  "n_paired_hours": 1314,
+  "n_paired_hours": 1326,
   "sample_days": 5,
   "note": "Requires >= 24 paired hours across >= 7 days and >= 10 LIFR events.",
   "by_airport": {},
   "model_sha256": "abf52ff75b2b37b69e93572db4167fe6f79be2b848df9def9529be7c716095fe",
-  "generated_at_utc": "2026-12-31T22:41:41.767749+00:00"
+  "generated_at_utc": "2026-12-31T23:16:58.696506+00:00"
 }
