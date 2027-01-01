@@ -1,101 +1,84 @@
 [![Airport Visibility Forecast. Hourly probabilities of poor visibility and low cloud ceilings at 19 airports in Kazakhstan.](assets/kz-fogcast-banner.jpg)](https://knspvd98.github.io/kz-fogcast/)
 
-[Open the live forecast](https://knspvd98.github.io/kz-fogcast/) to compare hourly probabilities with the latest airport observations and official forecasts.
+[Live dashboard](https://knspvd98.github.io/kz-fogcast/)  /  [Forecast archive](public/snapshots/history/)  /  [Evaluation data](https://doi.org/10.5281/zenodo.25754041)
 
-**Almaty, 31 December 2026.** The [05:15 UTC forecast](https://github.com/knspvd98/kz-fogcast/blob/4af9e417a40125258e78834590aec4820f57201a/public/snapshots/history/2026-12-31T05-46-58Z.json) gave a **90% chance of LIFR at 18:00 UTC**. That means visibility below 1,600 m or a cloud ceiling below 500 ft. The [11:15 UTC update](https://github.com/knspvd98/kz-fogcast/blob/4af9e417a40125258e78834590aec4820f57201a/public/snapshots/history/2026-12-31T11-17-04Z.json) revised that probability to 88%.
+Every six hours, the [forecast pipeline](.github/workflows/live-inference.yml) estimates the probability of low visibility or a low cloud ceiling for each of the next 43 hours. It combines NOAA GFS forecasts with local weather reports (METAR and SPECI). For hours covered by the ECMWF ensemble, the LightGBM model also uses forecasts from its 51 members.
 
-This is a research project. Do not use it for flight planning or dispatch.
+## Forecast accuracy in Kazakhstan
 
-## Reading the forecast
+Across 19 airports, the model reduced the Brier score for low instrument flight rules (LIFR) by **20.9%** compared with historical frequencies for the same airport, month and hour. The reduction ranged from 33.6% in the first six hours to 16.1% at 25–43 hours.
 
-Each category applies when visibility or the cloud ceiling falls below its threshold. An hour with 700 m visibility meets all three thresholds, so the probabilities overlap.
+The [evaluation](data/eval/holdout_metrics.json) covers 1,661,855 predictions from May 2025 to December 2026. Each category applies when either visibility or the cloud ceiling falls below its threshold. Lower Brier scores mean smaller errors in the predicted probabilities.
 
-| Category | Visibility below | Cloud ceiling below |
-| --- | ---: | ---: |
-| CAT-LOW | 800 m | 200 ft |
-| LIFR | 1,600 m | 500 ft |
-| IFR or worse | 5,000 m | 1,000 ft |
-
-The model combines NOAA’s GFS forecast with recent airport observations (METAR and SPECI). When the ECMWF ensemble is available for the forecast hour, the forecast switches to a LightGBM model that also uses information from all 51 ensemble members. The [forecast workflow](.github/workflows/live-inference.yml) runs on a six-hour cycle.
-
-## Results
-
-### Kazakhstan vs. official TAFs (31 winter days)
-
-The [observation logger](https://github.com/knspvd98/kz-taf-logger) collects airport reports and terminal aerodrome forecasts (TAFs). For each hour, the comparison uses only a TAF already available when the model issued its forecast.
-
-From 27 November to 27 December 2026, the Kazakhstan sample covered 1,989 bulletins, 25,563 forecast-hour rows and 10,596 distinct airport hours (10.45% LIFR). TAFs describe conditions in words and codes. To score them as probabilities, the [evaluation script](scripts/eval_taf_dec2026.py) grouped hours by whether the TAF forecast LIFR as prevailing, temporary only, or absent, and assigned each group its observed LIFR frequency from the same 31 days (a strong in-sample baseline). The **Brier score** and **LogLoss** measure probability error (lower is better); **PR-AUC** and **ROC-AUC** measure ranking quality (higher is better).
-
-| Forecast (all 25,563 rows) | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
-| --- | ---: | ---: | ---: | ---: |
-| Model (frozen April 2025) | **0.07082** | **0.24066** | **0.4695** | **0.8678** |
-| TAF 3-state estimate (in-sample) | 0.08158 | 0.28275 | 0.2540 | 0.7559 |
-| TAF base (0.05 / 0.95) | 0.09474 | 0.35307 | 0.1869 | 0.5876 |
-
-Across all 25,563 forecasts, the model lowered Brier error by 0.01076 relative to the 3-state TAF estimate (day-blocked bootstrap 95% CI [+0.00362, +0.01877], two-sided p = 0.0034). Using only the latest forecast for each of the 10,596 unique airport hours gave 0.05918 vs. 0.07194 (ΔBrier = +0.01277, p < 0.0002; PR-AUC 0.5198 vs. 0.2569). The model also had lower Brier error across all three lead-time bands: 0–6 h (0.05875 vs. 0.07096), 6–12 h (0.07494 vs. 0.08315) and 12–24 h (0.08390 vs. 0.09462).
-
-**An important caveat:** although the model had lower average Brier error overall, it beat the 3-state TAF estimate in Brier score at **10 of 19 airports** (and in PR-AUC at 17 of 19). The Brier advantage concentrated at fog-prone hubs with larger samples—Almaty (0.17599 vs. 0.20191), Taraz (0.10376 vs. 0.12204), Turkestan (0.06333 vs. 0.07780) and Shymkent (0.07510 vs. 0.08862). At 9 airports—including Astana (0.11319 vs. 0.11226) and smaller stations with few winter LIFR hours—the 3-state TAF estimate had slightly lower Brier error (by 0.00039 to 0.00534). Sources: [overall results](data/eval/dec2026_taf_duel.json) and [breakdown by airport and horizon](data/eval/dec2026_taf_breakdown.json).
+| Category | Visibility | Ceiling | Historical Brier | Model Brier | Error reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CAT-LOW | < 800 m | < 200 ft | 0.01556 | 0.01341 | 13.8% |
+| LIFR | < 1,600 m | < 500 ft | 0.03682 | 0.02912 | 20.9% |
+| IFR or worse | < 5,000 m | < 1,000 ft | 0.07324 | 0.05277 | 27.9% |
 
 <details>
-<summary>Per-airport breakdown (19 Kazakhstan airports, 31 days)</summary>
+<summary>Model comparisons and forecast range</summary>
 
-Sorted by observed LIFR hours. Positive ΔBrier means lower error for the model.
+These scores were available during model development. The [observation logger](https://github.com/knspvd98/kz-taf-logger) collects new reports for ongoing verification.
 
-| Airport | Rows | LIFR rate | Model Brier | TAF Brier | ΔBrier | Model PR-AUC | TAF PR-AUC |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Almaty (UAAA) | 2,199 | 34.1% | 0.17599 | 0.20191 | +0.02593 | 0.6077 | 0.4659 |
-| Astana (UACC) | 2,191 | 15.2% | 0.11319 | 0.11226 | −0.00093 | 0.5147 | 0.3016 |
-| Taraz (UADD) | 2,203 | 15.1% | 0.10376 | 0.12204 | +0.01828 | 0.5425 | 0.2118 |
-| Shymkent (UAII) | 2,203 | 10.2% | 0.07510 | 0.08862 | +0.01352 | 0.4507 | 0.1391 |
-| Turkestan (UAIT) | 2,191 | 10.0% | 0.06333 | 0.07780 | +0.01447 | 0.5595 | 0.2331 |
-| Atyrau (UATG) | 2,203 | 7.2% | 0.05885 | 0.06257 | +0.00371 | 0.2988 | 0.1498 |
-| Karaganda (UAKK) | 2,200 | 7.0% | 0.05284 | 0.06097 | +0.00813 | 0.4869 | 0.1340 |
-| Aktobe (UATT) | 2,203 | 6.2% | 0.04945 | 0.05609 | +0.00664 | 0.3109 | 0.1122 |
-| Aktau (UATE) | 2,203 | 4.2% | 0.03898 | 0.04027 | +0.00128 | 0.1742 | 0.0491 |
-| Kostanay (UAUU) | 1,056 | 6.1% | 0.05366 | 0.05274 | −0.00092 | 0.2734 | 0.1413 |
-| Taldykorgan (UAAT) | 300 | 17.7% | 0.09588 | 0.09054 | −0.00534 | 0.6795 | 0.5620 |
-| Zhezkazgan (UAKD) | 385 | 10.9% | 0.05461 | 0.06619 | +0.01158 | 0.7706 | 0.4402 |
-| Pavlodar (UASP) | 497 | 5.4% | 0.05378 | 0.05123 | −0.00255 | 0.0563 | 0.0614 |
-| Balkhash (UAAH) | 354 | 6.8% | 0.03935 | 0.03888 | −0.00046 | 0.6450 | 0.4731 |
-| Uralsk (UARR) | 1,054 | 2.3% | 0.01720 | 0.01908 | +0.00189 | 0.4077 | 0.1745 |
-| Kyzylorda (UAOO) | 1,043 | 2.2% | 0.02238 | 0.01900 | −0.00339 | 0.0892 | 0.1493 |
-| Petropavlovsk (UACP) | 309 | 1.9% | 0.01986 | 0.01900 | −0.00086 | 0.0419 | 0.0216 |
-| Semey (UASS) | 401 | 1.2% | 0.01257 | 0.01191 | −0.00066 | 0.0871 | 0.0446 |
-| Kokshetau (UACK) | 368 | 0.5% | 0.00580 | 0.00540 | −0.00039 | 0.0792 | 0.0055 |
-
-</details>
-
-### 19-month Kazakhstan holdout
-
-The [holdout evaluation](data/eval/holdout_metrics.json) covered May 2025 through December 2026 (1,661,855 forecast-hour rows across all 19 airports, 4.22% LIFR). These results were visible during development; independent forward verification runs through the [observation logger](https://github.com/knspvd98/kz-taf-logger).
-
-| LIFR model | Brier ↓ | Skill vs. climatology ↑ | PR-AUC ↑ | ROC-AUC ↑ | ECE ↓ |
+| LIFR model | Brier | Skill vs. climatology | PR-AUC | ROC-AUC | ECE |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Historical frequencies (climatology) | 0.03682 | 0.0% | 0.1962 | 0.8489 | 0.0037 |
 | Persistence | 0.05140 | −39.6% | 0.1180 | 0.6238 | 0.0306 |
 | Raw GFS rule | 0.06683 | −81.5% | 0.1051 | 0.6517 | 0.0641 |
 | LightGBM (GFS only) | 0.03163 | +14.1% | 0.3706 | 0.9276 | 0.0037 |
 | LightGBM (GFS + METAR) | 0.03031 | +17.7% | 0.4202 | 0.9357 | 0.0033 |
-| **Routed model (GFS + ECMWF + METAR)** | **0.02912** | **+20.9%** | **0.4570** | **0.9425** | **0.0018** |
+| **Full model** | **0.02912** | **+20.9%** | **0.4570** | **0.9425** | **0.0018** |
 
-The routed model improved over historical frequencies across all three categories: CAT-LOW (1.64% rate, Brier 0.01341 vs. 0.01556, +13.8% skill, PR-AUC 0.2847), LIFR (+20.9%, PR-AUC 0.4570) and IFR or worse (10.07% rate, Brier 0.05277 vs. 0.07324, +27.9% skill, PR-AUC 0.6599). LIFR skill declined gradually with lead time: +33.6% at 1–6 h, +23.7% at 7–12 h, +20.8% at 13–24 h and +16.1% at 25–43 h.
+| Hours ahead | LIFR Brier | Error reduction vs. historical frequencies | PR-AUC |
+| --- | ---: | ---: | ---: |
+| 1–6 | 0.02437 | 33.6% | 0.5930 |
+| 7–12 | 0.02808 | 23.7% | 0.4733 |
+| 13–24 | 0.02917 | 20.8% | 0.4444 |
+| 25–43 | 0.03091 | 16.1% | 0.3934 |
 
-### Out-of-sample tests abroad
+</details>
 
-To test generalization without retraining, the frozen Kazakhstan model was evaluated over a full year (December 2025 through November 2026) at airports outside Kazakhstan.
+## Official forecasts and model predictions
 
-At [New York JFK](data/eval/kjfk_1y_vs_taf.json) (365 days, 34,896 forecast-hour rows, zero US training data), the model was compared with official US National Weather Service TAFs using leave-one-season-out (LOSO) recalibration for both.
+From 27 November to 27 December 2026, the model’s LIFR Brier score was **13.2% lower** than the estimate derived from official terminal aerodrome forecasts (TAFs). The [comparison](data/eval/dec2026_taf_duel.json) paired 25,563 predictions with 1,989 bulletins available at forecast time.
 
-| New York JFK (12 months) | Brier ↓ | LogLoss ↓ | PR-AUC ↑ | ROC-AUC ↑ |
-| --- | ---: | ---: | ---: | ---: |
-| Kazakhstan model (zero-shot) | 0.02162 | 0.08143 | **0.4495** | **0.9430** |
-| Kazakhstan model (seasonal recalibration) | 0.02070 | **0.07789** | 0.4197 | 0.9366 |
-| US NWS TAF (seasonal 3-state) | **0.01979** | 0.09351 | 0.3154 | 0.6589 |
-| US NWS TAF (0.05 / 0.95) | 0.02192 | 0.11483 | 0.3167 | 0.7180 |
+| LIFR forecast | Brier score | PR-AUC | ROC-AUC |
+| --- | ---: | ---: | ---: |
+| Model | 0.07082 | 0.4695 | 0.8678 |
+| TAF estimate | 0.08158 | 0.2540 | 0.7559 |
 
-The Brier difference between the recalibrated model and US NWS TAFs was not statistically significant (ΔBrier = −0.00091, 95% CI [−0.00412, +0.00231], p = 0.56), while the model achieved lower LogLoss and higher PR-AUC. On unique short-range hours (8,733 hours at 0.75–5.75 h), Brier was 0.01773 vs. 0.01677 (p = 0.52), LogLoss 0.06622 vs. 0.07875 and PR-AUC 0.5499 vs. 0.4312. Routine NWS TAFs issue about 12 minutes after the GFS cutoff, which adds roughly 2.3 hours of average issuance lag under strict causal pairing; pooled LOSO TAF ROC-AUC is also lowered by cross-season threshold shifts (the unshifted 3-state TAF ROC-AUC was 0.7273).
+The model gave more accurate probabilities at **10 of 19 airports**. It ranked hours with LIFR conditions ahead of other hours more effectively at **17 of 19**, as measured by PR-AUC.
 
-Across [eight unseen foreign airports](data/eval/foreign_1y_validation.json) (491,319 rows across four regions), the frozen model reached 0.9090 ROC-AUC, +20.2% Brier skill over climatology zero-shot and +29.8% after seasonal recalibration (+39.6% on unique 0–6 h hours). Zero-shot gains concentrated in Central Asian basins; outside them, recalibration helped in Europe and New York, while rare marine and desert fog regimes did not beat historical frequencies without local retraining.
+[![LIFR comparison across 19 airports. The model had lower Brier scores at 10 airports and higher PR-AUC at 17. The TAF estimate led on both measures in Pavlodar and Kyzylorda.](assets/lifr-by-airport.png)](data/eval/dec2026_taf_breakdown.json)
+
+<details>
+<summary>How the TAF probabilities were calculated</summary>
+
+The [evaluation script](scripts/eval_taf_dec2026.py) classified each TAF according to whether it predicted LIFR as prevailing, temporary only, or absent. Each class received the observed LIFR frequency for that class over the same 31 days. The [breakdown](scripts/eval_taf_dec2026_breakdown.py) estimates these frequencies separately for each airport and each forecast range.
+
+Several forecasts can refer to the same hour. Keeping only the latest prediction for each of 10,596 airport hours gave a Brier score of 0.05918 for the model and 0.07194 for the TAF estimate.
+
+| Hours ahead | Forecasts | Model Brier | TAF Brier |
+| --- | ---: | ---: | ---: |
+| 0–6 | 10,469 | 0.05875 | 0.07096 |
+| 6–12 | 7,929 | 0.07494 | 0.08315 |
+| 12–24 | 7,165 | 0.08390 | 0.09462 |
+
+Resampling whole days gave a 95% confidence interval of 0.00362 to 0.01877 for the overall Brier score difference (TAF minus model, p = 0.0034). The [airport samples](data/eval/dec2026_taf_breakdown.json) vary in size. At Kokshetau, only two of 368 forecasts corresponded to LIFR conditions.
+
+</details>
+
+## Performance outside Kazakhstan
+
+At [eight airports outside Kazakhstan](data/eval/foreign_1y_validation.json), the model reduced the LIFR Brier score by 20.2% relative to historical frequencies without retraining. Osh and Bishkek saw the largest gains. In San Francisco and Dubai, historical frequencies remained more accurate even after local recalibration.
+
+At [New York JFK](data/eval/kjfk_1y_vs_taf.json), a full year of forecasts gave a Brier score of 0.02070 for the recalibrated model and 0.01979 for the US National Weather Service TAF estimate. The difference was statistically inconclusive (p = 0.56).
+
+<details>
+<summary>Eight airports and the JFK comparison, December 2025 to November 2026</summary>
+
+The study covered 491,319 predictions. Skill measures the percentage reduction in Brier score relative to historical frequencies. Negative values mean higher error. For recalibration, each season was evaluated using parameters estimated from the other seasons.
 
 | Airport | Region | LIFR rate | ROC-AUC | PR-AUC | Zero-shot skill | Recalibrated skill |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -108,10 +91,21 @@ Across [eight unseen foreign airports](data/eval/foreign_1y_validation.json) (49
 | San Francisco (KSFO) | North America | 0.5% | 0.7683 | 0.0121 | −236.8% | −1.5% |
 | Dubai (OMDB) | Middle East | 0.3% | 0.9032 | 0.0664 | −61.9% | −2.5% |
 
+| New York JFK (12 months) | Brier | LogLoss | PR-AUC | ROC-AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Kazakhstan model (zero-shot) | 0.02162 | 0.08143 | **0.4495** | **0.9430** |
+| Kazakhstan model (seasonal recalibration) | 0.02070 | **0.07789** | 0.4197 | 0.9366 |
+| US NWS TAF (seasonal 3-state) | **0.01979** | 0.09351 | 0.3154 | 0.6589 |
+| US NWS TAF (0.05 / 0.95) | 0.02192 | 0.11483 | 0.3167 | 0.7180 |
+
+The JFK comparison used 34,896 predictions. Routine US bulletins often arrived just after the model cutoff, so the comparison sometimes used an earlier TAF.
+
+</details>
+
 <details>
 <summary>When observations enter the model</summary>
 
-The archive allows 5 hours 15 minutes for GFS and 7 hours for the ECMWF ensemble after each model cycle starts. Historical METAR reports enter 15 minutes after observation. Live runs use the actual receipt time and exclude observations older than two hours.
+The evaluation assumes GFS forecasts become available 5 hours 15 minutes after the start of each cycle and ECMWF forecasts after 7 hours. Historical METAR reports enter 15 minutes after observation. Live runs use the actual receipt time and exclude observations older than two hours.
 
 The [METAR parser](src/kz_minima/metar_parser.py) reads visibility in metres. The US evaluation scripts handle statute miles separately.
 
@@ -161,12 +155,10 @@ The [evaluation scripts](scripts/) in this repository require processed datasets
 
 </details>
 
-## Citation
+## Citation and licensing
 
-Citation metadata is in [CITATION.cff](CITATION.cff) ([software DOI](https://doi.org/10.5281/zenodo.25695524), [reproduction dataset DOI](https://doi.org/10.5281/zenodo.25754041)).
+[Software DOI](https://doi.org/10.5281/zenodo.25695524) / [Dataset DOI](https://doi.org/10.5281/zenodo.25754041) / [Citation metadata](CITATION.cff)
 
-## Data and license
+The [MIT license](LICENSE) covers the code and documentation. The [evaluation tables](data/eval/) use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE.md](NOTICE.md) for data sources, usage restrictions and third-party rights.
 
-Code and documentation are under the [MIT License](LICENSE); derived [evaluation tables](data/eval/) are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Forecasts use NOAA GFS and ECMWF IFS ENS (© 2021–2026 [ECMWF](https://www.ecmwf.int/), CC BY 4.0) via [dynamical.org](https://dynamical.org/), historical observations and US TAFs from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/), and live METAR/TAF bulletins from the [NOAA Aviation Weather Center](https://aviationweather.gov/). Full source notices, disclaimers and third-party exclusions are in [NOTICE.md](NOTICE.md).
+These results are based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF). © 2021–2026 [ECMWF](https://www.ecmwf.int/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
