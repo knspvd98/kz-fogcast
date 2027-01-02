@@ -1,23 +1,23 @@
 {
   "status": "active",
-  "n_paired_hours": 1730,
+  "n_paired_hours": 1754,
   "sample_days": 7,
   "overall": {
-    "obs_lifr_rate": 0.0618,
-    "model_brier": 0.0376,
-    "taf_base_brier": 0.0613,
-    "taf_any_brier": 0.2137,
-    "taf_3state_brier": 0.0489,
-    "bss_vs_taf_base": 0.3867,
-    "bss_vs_taf_any": 0.8241,
-    "bss_vs_taf_3state": 0.2313
+    "obs_lifr_rate": 0.061,
+    "model_brier": 0.0375,
+    "taf_base_brier": 0.0605,
+    "taf_any_brier": 0.2119,
+    "taf_3state_brier": 0.0483,
+    "bss_vs_taf_base": 0.38,
+    "bss_vs_taf_any": 0.823,
+    "bss_vs_taf_3state": 0.2233
   },
   "by_airport": {
     "UAAA": {
-      "n_hours": 128,
-      "obs_lifr_rate": 0.4609,
-      "model_brier": 0.152,
-      "taf_any_brier": 0.3611
+      "n_hours": 130,
+      "obs_lifr_rate": 0.4538,
+      "model_brier": 0.1545,
+      "taf_any_brier": 0.3625
     },
     "UAAH": {
       "n_hours": 32,
@@ -32,10 +32,10 @@
       "taf_any_brier": 0.0025
     },
     "UACC": {
-      "n_hours": 125,
-      "obs_lifr_rate": 0.008,
-      "model_brier": 0.0242,
-      "taf_any_brier": 0.1969
+      "n_hours": 127,
+      "obs_lifr_rate": 0.0079,
+      "model_brier": 0.0238,
+      "taf_any_brier": 0.1938
     },
     "UACK": {
       "n_hours": 33,
@@ -50,19 +50,19 @@
       "taf_any_brier": 0.2197
     },
     "UADD": {
-      "n_hours": 128,
-      "obs_lifr_rate": 0.0547,
-      "model_brier": 0.0469,
-      "taf_any_brier": 0.3048
+      "n_hours": 130,
+      "obs_lifr_rate": 0.0538,
+      "model_brier": 0.0462,
+      "taf_any_brier": 0.3071
     },
     "UAII": {
-      "n_hours": 128,
+      "n_hours": 130,
       "obs_lifr_rate": 0.0,
-      "model_brier": 0.0063,
-      "taf_any_brier": 0.4736
+      "model_brier": 0.0062,
+      "taf_any_brier": 0.4663
     },
     "UAIT": {
-      "n_hours": 128,
+      "n_hours": 130,
       "obs_lifr_rate": 0.0,
       "model_brier": 0.0002,
       "taf_any_brier": 0.0025
@@ -74,22 +74,22 @@
       "taf_any_brier": 0.1375
     },
     "UAKK": {
-      "n_hours": 129,
-      "obs_lifr_rate": 0.0698,
-      "model_brier": 0.069,
-      "taf_any_brier": 0.3025
+      "n_hours": 131,
+      "obs_lifr_rate": 0.0687,
+      "model_brier": 0.068,
+      "taf_any_brier": 0.2979
     },
     "UAOO": {
-      "n_hours": 106,
+      "n_hours": 108,
       "obs_lifr_rate": 0.0,
-      "model_brier": 0.0041,
+      "model_brier": 0.004,
       "taf_any_brier": 0.0025
     },
     "UARR": {
-      "n_hours": 106,
+      "n_hours": 108,
       "obs_lifr_rate": 0.0,
       "model_brier": 0.0001,
-      "taf_any_brier": 0.1044
+      "taf_any_brier": 0.1025
     },
     "UASP": {
       "n_hours": 61,
@@ -104,30 +104,30 @@
       "taf_any_brier": 0.464
     },
     "UATE": {
-      "n_hours": 128,
+      "n_hours": 130,
       "obs_lifr_rate": 0.0,
-      "model_brier": 0.0091,
-      "taf_any_brier": 0.4103
+      "model_brier": 0.009,
+      "taf_any_brier": 0.404
     },
     "UATG": {
-      "n_hours": 128,
-      "obs_lifr_rate": 0.0,
-      "model_brier": 0.0022,
-      "taf_any_brier": 0.0306
-    },
-    "UATT": {
-      "n_hours": 128,
-      "obs_lifr_rate": 0.0,
-      "model_brier": 0.0005,
-      "taf_any_brier": 0.0939
-    },
-    "UAUU": {
-      "n_hours": 106,
+      "n_hours": 130,
       "obs_lifr_rate": 0.0,
       "model_brier": 0.0029,
-      "taf_any_brier": 0.1129
+      "taf_any_brier": 0.0302
+    },
+    "UATT": {
+      "n_hours": 130,
+      "obs_lifr_rate": 0.0,
+      "model_brier": 0.0005,
+      "taf_any_brier": 0.0925
+    },
+    "UAUU": {
+      "n_hours": 108,
+      "obs_lifr_rate": 0.0,
+      "model_brier": 0.0028,
+      "taf_any_brier": 0.1108
     }
   },
   "model_sha256": "abf52ff75b2b37b69e93572db4167fe6f79be2b848df9def9529be7c716095fe",
-  "generated_at_utc": "2027-01-02T03:32:09.066227+00:00"
+  "generated_at_utc": "2027-01-02T05:47:24.189652+00:00"
 }
